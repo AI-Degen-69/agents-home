@@ -27,7 +27,7 @@ __pycache__/
 venv/
 
 # Local secrets - skill .env files hold API keys (e.g.
-# skills/local-agent-orchestrator/.env -> BENCHLM_DATA_KEY); never commit them.
+# skills/dual-role-orchestrator/.env -> BENCHLM_DATA_KEY); never commit them.
 .env
 .env.*
 !.env.example
