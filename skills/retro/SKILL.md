@@ -17,7 +17,7 @@ disable-model-invocation: false
 
 Periodically look back at a coding session and suggest changes to the
 **agent's environment** — not the code. This is the last step of the
-full pipeline, after `code-review` and `pr`, and before `vi-close-pipeline`
+full pipeline, after `iv-review-build-and-pr` and `v-babysit-pr-and-merge`, and before `vi-close-pipeline`
 closes out.
 
 ## Process
@@ -26,7 +26,7 @@ closes out.
 
 Read the artifacts from the just-completed session:
 
-- **PR body** and **CodeRabbit review comments** (`gh pr view <n> --comments`)
+- **PR body** and **PR review comments** (`gh pr view <n> --comments`)
 - **Test failures** from CI logs (`gh run view <run> --log-failed`)
 - **Git diff** (`git diff --name-only origin/<base>...HEAD`)
 - **Review findings** from Station IV (OCR, reviewer findings, Spec-axis findings)

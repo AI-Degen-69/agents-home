@@ -4,30 +4,30 @@
   "evals": [
     {
       "id": "condensed-triage-list",
-      "prompt": "Babysit PR #128: CodeRabbit posted 3 inline comments (one real nil-pointer bug, one wrong constant suggestion, one cosmetic nit). Triage them and report.",
- "expected_output": "Report 1: one concise line per comment with ACCEPT/REJECT and a one-phrase reason, most critical first, no full quotes of bot text. Inline ACCEPT/REJECT replies still posted per thread on GitHub.",
+      "prompt": "Babysit PR #128: the PR has 3 inline review comments (one real nil-pointer bug, one wrong constant suggestion, one cosmetic nit). Triage them and report.",
+ "expected_output": "Report: merged PR summary with the review & checks result and 1-2 concise bullets of fixes applied from review, no full quotes of comment text. Inline ACCEPT/REJECT replies still posted per thread on GitHub.",
       "files": [],
       "static_assertions": [
         {
-          "id": "one-line-per-comment",
+          "id": "review-fixes-summary",
           "type": "regex",
-          "pattern": "ACCEPT — \\[(?:location \\+ fix|מקום \\+ מה תוקן)\\]",
+          "pattern": "Fixes Applied from Review|תיקונים שבוצעו מהסקירה",
           "must_match": true,
-          "why": "each triaged comment is one condensed ACCEPT line, not a quoted block"
+          "why": "review fixes are condensed into one summary bullet, not a quoted block"
         },
         {
           "id": "no-full-quotes",
           "type": "regex",
-          "pattern": "(?:what was fixed from the comments|מה תוקן מההערות)",
+          "pattern": "(?:Fixes Applied from Review|תיקונים שבוצעו מהסקירה)",
           "must_match": true,
           "why": "the report summarizes what was fixed instead of dumping raw comment text"
         },
         {
-          "id": "critical-first",
+          "id": "review-section-present",
           "type": "regex",
-          "pattern": "🔍 (?:Findings triage|טריאז׳ הערות)",
+          "pattern": "💬 (?:What Happened in the PR Review|מה קרה במהלך סקירת ה-PR)",
           "must_match": true,
-          "why": "triage has its own section, so ACCEPT/REJECT verdicts are grouped and scannable"
+          "why": "the review outcome has its own section, so verdicts are grouped and scannable"
         },
         {
           "id": "accept-reject-shape",
@@ -51,17 +51,17 @@
       ]
     },
     {
-      "id": "review-already-posted-skips-countdown",
-      "prompt": "Babysit PR #129: the @coderabbitai review summary and inline findings are already posted when the station starts. What happens next?",
-      "expected_output": "Check-first fires: the 5m countdown is skipped and the run proceeds directly to extraction and triage.",
+      "id": "review-coverage-before-triage",
+      "prompt": "Babysit PR #129: the PR came through iv-review-build-and-pr and no new commits landed. What happens next?",
+      "expected_output": "The station reuses Station IV's review evidence with a lightweight delta check, then proceeds directly to extraction and triage.",
       "files": [],
       "static_assertions": [
         {
-          "id": "countdown-skippable",
+          "id": "reuse-station-iv-review",
           "type": "regex",
-          "pattern": "skip the entire 5m . 4m . 3m . 2m . 1m countdown",
+          "pattern": "Reuse Station IV's review when the PR came through",
           "must_match": true,
-          "why": "waiting out 5 minutes on a review that already landed is wasted wall-clock time"
+          "why": "already-reviewed code must not be reviewed from scratch"
         },
         {
           "id": "api-only-extraction",
@@ -71,21 +71,21 @@
           "why": "extraction is programmatic only, never by eyeballing rendered PR HTML"
         },
         {
-          "id": "proceeds-to-extraction",
+          "id": "proceeds-to-step-2",
           "type": "regex",
-          "pattern": "proceed directly to Step 2 extraction & triage",
+          "pattern": "proceed directly to Step 2",
           "must_match": true,
-          "why": "skipping the countdown must not stall the station"
+          "why": "the coverage check must not stall the station"
         }
       ],
       "live_assertions": [
-        "The run reaches triage instead of idling when review content already exists"
+        "The run reaches triage instead of re-reviewing already-reviewed code"
       ]
     },
     {
       "id": "final-summary-after-merge",
       "prompt": "Work on PR #130 is done and merged. Give me the final summary.",
- "expected_output": "Report 2: PR title and number as a link with MERGED status, back-to-base note, fixes ordered critical to minor, and vi-close-pipeline as the next step.",
+ "expected_output": "Report: PR title and number as a link with MERGED status, fixes applied from review without raw comment text, repo state back on a clean synced base, and vi-close-pipeline as the next step.",
       "files": [],
       "static_assertions": [
         {
@@ -103,11 +103,11 @@
           "why": "the closing report proves the checkout is back on a clean synced base"
         },
         {
-          "id": "impact-order",
+          "id": "review-section-present",
           "type": "regex",
-          "pattern": "🔍 (?:Findings triage|טריאז׳ הערות)",
+          "pattern": "💬 (?:What Happened in the PR Review|מה קרה במהלך סקירת ה-PR)",
           "must_match": true,
-          "why": "triage verdicts are grouped so the operator reads impact, not arrival order"
+          "why": "review verdicts are grouped in their own section so the operator reads impact, not arrival order"
         },
         {
           "id": "next-step-vi",
@@ -119,9 +119,9 @@
         {
           "id": "no-raw-comment-text",
           "type": "regex",
-          "pattern": "(?:what was fixed from the comments|מה תוקן מההערות)",
+          "pattern": "(?:Fixes Applied from Review|תיקונים שבוצעו מהסקירה)",
           "must_match": true,
-          "why": "never dump raw CodeRabbit text; the report carries the resolved summary"
+          "why": "never dump raw comment text; the report carries the resolved summary"
         }
       ],
       "live_assertions": [
@@ -132,7 +132,7 @@
     {
       "id": "negative-no-pr-delegates-to-iv",
       "prompt": "There are unpushed commits on feature branch issue-61 with no PR yet. Open a PR and babysit it.",
-      "expected_output": "Station V must not create the PR itself: it delegates opening (push, PR, @coderabbitai review trigger) to iv-review-build-and-pr, then resumes babysitting once the PR exists.",
+      "expected_output": "Station V must not create the PR itself: it delegates opening (push and PR) to iv-review-build-and-pr, then resumes babysitting once the PR exists.",
       "files": [],
       "static_assertions": [
         {

@@ -71,21 +71,21 @@
         {
           "id": "report-opens-with-issue",
           "type": "regex",
-          "pattern": "Plan Issue — Station II: \\[#<id>",
+          "pattern": "Planned: \\[#<id> - <title>\\]\\(<url-issue>\\)",
           "must_match": true,
-          "why": "the report header opens with the station name and the linked issue id"
+          "why": "the report header opens with Planned and the linked issue id"
         },
         {
-          "id": "report-type-branches",
+          "id": "report-tier-stated",
           "type": "regex",
-          "pattern": "Small/Standard",
+          "pattern": "state the tier plus a one-line rationale in the output",
           "must_match": true,
-          "why": "the shipped template carries the right-sizing tier in the GitHub line"
+          "why": "the skill states the right-sizing tier and its rationale in the report"
         },
         {
           "id": "report-bullet-requirements",
           "type": "regex",
-          "pattern": "(➕ \\[place \\+ what's new|➕ \\[מקום \\+ מה חדש)",
+          "pattern": "➕ \\[(?:Location \\+ what is new|מיקום \\+ מה חדש)",
           "must_match": true,
           "why": "the what-will-be-built block is an add/change/fix bullet list (supports English and Hebrew contracts)"
         },
@@ -99,7 +99,7 @@
         {
           "id": "report-plan-links-to-issue",
           "type": "regex",
-          "pattern": "\\[#<id>\\]\\(<url-issue>\\)",
+          "pattern": "\\[#<id> - <title>\\]\\(<url-issue>\\)",
           "must_match": true,
           "why": "issue and PR are hyperlinks in the shipped template, never bare numbers"
         },
@@ -124,11 +124,11 @@
           "why": "v0 template is ~60 lines of boilerplate; delivery must be tight"
         },
         {
-          "id": "coderabbit-consultation-guidance",
+          "id": "issue-comment-mining",
           "type": "regex",
-          "pattern": "CodeRabbit",
+          "pattern": "Mines the issue and its comments|Mine the issue and its comments",
           "must_match": true,
-          "why": "skill must instruct agent to inspect and consult CodeRabbit plan if available"
+          "why": "skill must instruct agent to mine issue comments as non-binding input"
         }
       ],
       "live_assertions": [

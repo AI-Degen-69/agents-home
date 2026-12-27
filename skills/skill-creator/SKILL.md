@@ -185,7 +185,7 @@ Execute this task:
 
 **Baseline run** (same prompt, but the baseline depends on context):
 - **Creating a new skill**: no skill at all. Same prompt, no skill path, save to `without_skill/outputs/`.
-- **Improving an existing skill**: the old version. Before editing, snapshot the skill (`cp -r <skill-path> <workspace>/skill-snapshot/`), then point the baseline subagent at the snapshot. Save to `old_skill/outputs/`.
+- **Improving an existing skill**: the old version. Before editing, record the pre-edit commit (`git rev-parse HEAD`). Point the baseline subagent at a `git worktree` of that commit - never at a copied skill folder. Save to `old_skill/outputs/`.
 
 Write an `eval_metadata.json` for each test case (assertions can be empty for now). Give each eval a descriptive name based on what it's testing — not just "eval-0". Use this name for the directory too. If this iteration uses new or modified eval prompts, create these files for each new eval directory — don't assume they carry over from previous iterations.
 
@@ -309,8 +309,8 @@ This task is pretty important (we are trying to create billions a year in econom
 
 ### Consolidating duplicate skills
 
-When the library ends up with two skills for the same job (e.g. `triage-and-route`
-vs `local-agent-orchestrator`), consolidation is a deletion-plus-keep, not a merge —
+When the library ends up with two skills for the same job (e.g. a retired router
+skill vs `dual-role-orchestrator`), consolidation is a deletion-plus-keep, not a merge —
 one canonical skill must own each piece of knowledge. Three checks before touching
 anything:
 
@@ -327,7 +327,7 @@ anything:
 3. **One source of truth per datum — delete, don't merge.** If both skills carry a
    cost table, the canonical skill's file owns it and the per-skill copy is deleted,
    never merged. Divergent rows (e.g. DeepSeek V4.1 Flash Fast 50 vs 75) smell drift;
-   merging resurrects the conflict. Canonical prices live with the skill that owns them — `local-agent-orchestrator` carries its prices in `references/models.md` (at `AGENTS_HOME/skills/local-agent-orchestrator/references/models.md`),
+   merging resurrects the conflict. Canonical prices live with the skill that owns them — `dual-role-orchestrator` carries its prices in `references/models.md` (at `AGENTS_HOME/skills/dual-role-orchestrator/references/models.md`),
    normalized to "hours" (÷5 from legacy freebucks — 105 freebucks/day = 21 hours/day);
    update that single bundled file, not a root or per-skill shadow copy.
 
@@ -470,15 +470,10 @@ In Claude.ai, the core workflow is the same (draft → test → review → impro
 
 ## Cowork-Specific Instructions
 
-If you're in Cowork, the main things to know are:
-
-- You have subagents, so the main workflow (spawn test cases in parallel, run baselines, grade, etc.) all works. (However, if you run into severe problems with timeouts, it's OK to run the test prompts in series rather than parallel.)
-- You don't have a browser or display, so when generating the eval viewer, use `--static <output_path>` to write a standalone HTML file instead of starting a server. Then proffer a link that the user can click to open the HTML in their browser.
-- For whatever reason, the Cowork setup seems to disincline Claude from generating the eval viewer after running the tests, so just to reiterate: whether you're in Cowork or in Claude Code, after running tests, you should always generate the eval viewer for the human to look at examples before revising the skill yourself and trying to make corrections, using `generate_review.py` (not writing your own boutique html code). Sorry in advance but I'm gonna go all caps here: GENERATE THE EVAL VIEWER *BEFORE* evaluating inputs yourself. You want to get them in front of the human ASAP!
-- Feedback works differently: since there's no running server, the viewer's "Submit All Reviews" button will download `feedback.json` as a file. You can then read it from there (you may have to request access first).
-- Packaging works — `package_skill.py` just needs Python and a filesystem.
-- Description optimization (`run_loop.py` / `run_eval.py`) should work in Cowork just fine since it uses `claude -p` via subprocess, not a browser, but please save it until you've fully finished making the skill and the user agrees it's in good shape.
-- **Updating an existing skill**: The user might be asking you to update an existing skill, not create a new one. Follow the update guidance in the claude.ai section above.
+- Subagents work; if timeouts hit, run test prompts in series.
+- No browser: generate the eval viewer with `--static <output_path>` and share the HTML link. Feedback arrives as the downloaded `feedback.json`.
+- Generate the eval viewer for the human *before* evaluating inputs yourself.
+- `package_skill.py` needs only Python and a filesystem. Description optimization (`run_loop.py` / `run_eval.py`) works but waits until the skill is finished and approved. Updating an existing skill follows the claude.ai guidance above.
 
 ---
 
@@ -495,17 +490,4 @@ The references/ directory has additional documentation:
 
 ---
 
-Repeating one more time the core loop here for emphasis:
-
-- Figure out what the skill is about
-- Draft or edit the skill
-- Run claude-with-access-to-the-skill on test prompts
-- With the user, evaluate the outputs:
-  - Create benchmark.json and run `eval-viewer/generate_review.py` to help the user review them
-  - Run quantitative evals
-- Repeat until you and the user are satisfied
-- Package the final skill and return it to the user.
-
-Please add steps to your TodoList, if you have such a thing, to make sure you don't forget. If you're in Cowork, please specifically put "Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases" in your TodoList to make sure it happens.
-
-Good luck!
+Repeating the core loop: understand the skill, draft or edit it, run test prompts, review outputs with the user, iterate, then package and return the skill. In Cowork, also create `evals.json` and run `eval-viewer/generate_review.py` so the human can review the cases.

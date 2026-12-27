@@ -119,10 +119,17 @@ const NON_SKILL_TOKENS = new Set([
   'orca-dev', 'orca-ide',
   // harness homes & doc-file slugs that look kebab-case
   'freebuff', 'antigravity', 'hermes', 'gemini', 'opencode', 'open-code',
-  'issue-to-pr-skill-workflow', 'coderabbit-plan-prompt', 'agent-home',
+  'issue-to-pr-skill-workflow', 'agent-home',
   // the <!-- local-only:begin/end --> pointer-marker slug that every SKILL.md
   // uses to point at its un-published output template; a marker, not a skill
   'local-only',
+  // CLI subcommands, MCP tool names, package names and data formats (not skills)
+  'run-code', 'resolve-library-id', 'query-docs', 'npm-cache', 'jsx-a11y',
+  'xdg-open', 'nblm-answer-v1', 'legacy-scan',
+  // asd-ste100 lint-category vocabulary (grammar labels, not skills)
+  'cutting-edge', 'blazing-fast', 'long-sentence', 'phrasal-verb', 'marketing-adjective',
+  'bloat-phrase', 'synonym-rotation', 'dangling-conjunction', 'passive-voice',
+  'present-perfect', 'unapproved-word',
 ]);
 
 // Tokens that look like role names rather than skills.
@@ -167,6 +174,7 @@ const DATA_STATE_ATTRS = new Set([
   'data-checked', 'data-unchecked', 'data-selected', 'data-open', 'data-closed',
   'data-active', 'data-focus', 'data-hover', 'data-icon', 'data-state', 'data-slot',
   'data-orientation', 'data-side', 'data-collapsed', 'data-hidden', 'data-visible',
+  'data-fmt', 'data-sign',
 ]);
 
 // CSS property names that hyphenate.
@@ -174,6 +182,19 @@ const CSS_PROPERTIES = new Set([
   'z-index', 'line-height', 'max-width', 'min-width', 'max-height', 'min-height',
   'font-size', 'font-weight', 'word-break', 'white-space', 'overflow-wrap',
   'text-align', 'flex-grow', 'flex-shrink', 'grid-area', 'aspect-ratio',
+  'scroll-margin-block-start', 'margin-inline-start', 'padding-inline-end',
+  'inset-inline-start', 'scroll-padding-block-start', 'safe-area-inset-left',
+  'font-optical-sizing', 'text-transform', 'text-underline-offset',
+  'text-decoration-style', 'letter-spacing', 'will-change', 'background-color',
+  'border-radius', 'overscroll-behavior', 'box-shadow', 'anchor-name',
+]);
+
+// CSS values, media features, pseudo-classes and Tailwind utility classes.
+const CSS_VALUES = new Set([
+  'focus-visible', 'prefers-reduced-motion', 'prefers-color-scheme', 'row-reverse',
+  'tabular-nums', 'line-clamp-3', 'slashed-zero', 'leading-none', 'leading-tight',
+  'font-thin', 'font-light', 'from-font', 'select-none', 'ease-out',
+  'transition-all', 'scale-90', 'overflow-y-auto', 'text-body-sm',
 ]);
 
 // npm packages commonly named in frontmatter/design-system prose.
@@ -196,6 +217,7 @@ function isNonSkillVocabulary(token) {
   if (ARIA_ATTRS.has(token)) return true;
   if (DATA_STATE_ATTRS.has(token)) return true;
   if (CSS_PROPERTIES.has(token)) return true;
+  if (CSS_VALUES.has(token)) return true;
   if (KNOWN_PACKAGES.has(token)) return true;
   if (NAMING_CONVENTIONS.has(token)) return true;
 
@@ -374,12 +396,24 @@ function validateSkill(skillDir, opts) {
     add('pass', 'body-length', `body ${lines.length} lines`);
   }
 
-  // file-refs: markdown link targets resolve. Backticked paths are NOT checked —
+  // no-snapshot-dirs: a copied skill folder is a stale duplicate. It breaks
+  // harness loading and the file map. Baselines come from git, not from a copy.
+  if (fs.existsSync(path.join(skillDir, 'evals', 'snapshots'))) {
+    add('fail', 'no-snapshot-dirs', 'evals/snapshots exists: a copied skill folder is a stale duplicate. Delete it and use a git worktree for a baseline.');
+  } else {
+    add('pass', 'no-snapshot-dirs', 'No copied skill folder under evals/');
+  }
+
+  // file-refs: markdown link targets resolve. Backticked paths are NOT checked -
   // they are frequently write-targets or format names, not read references.
+  // Link examples inside code fences or inline code are samples, not links.
+  const linkText = text
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`\n]*`/g, '');
   const refRe = /\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)/g;
   let m;
   const missingRefs = [];
-  while ((m = refRe.exec(text)) !== null) {
+  while ((m = refRe.exec(linkText)) !== null) {
     const target = m[1];
     if (!target) continue;
     if (/^(https?:|mailto:|#|file:)/i.test(target)) continue;

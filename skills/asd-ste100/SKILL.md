@@ -135,4 +135,4 @@ Non-trivial Hebrew responses follow Rule 8 of [AGENTS.md](file:///C:/Users/Tiger
 - [`references/writing-rules-he.md`](references/writing-rules-he.md) — Hebrew STE adaptation rules and `ste-lint-he.py` mapping.
 - [`examples/before-after.md`](examples/before-after.md) — Worked examples across STE rules and agent text.
 - [`references/issue9-dictionary.json`](references/issue9-dictionary.json) — Local Issue 9 dictionary index (do not redistribute outside your machine).
-- [`references/ASD-STE100 (Issue 9).pdf`](references/ASD-STE100%20(Issue%209).pdf) — Local copy of the official Issue 9 standard PDF.
+- [`references/ASD-STE100 (Issue 9).pdf`](references/ASD-STE100%20%28Issue%209%29.pdf) — Local copy of the official Issue 9 standard PDF.

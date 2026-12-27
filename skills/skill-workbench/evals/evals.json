@@ -32,9 +32,9 @@
         {
           "id": "reports-per-skill",
           "type": "regex",
-          "pattern": "ציון מספרי|פורמט ממצאים",
+          "pattern": "Finding Format \\(Required\\)|Numerical Score",
           "must_match": true,
-          "why": "the report enumerates findings in the mandatory CodeRabbit-style format"
+          "why": "the report enumerates findings in the mandatory structured finding format"
         }
       ]
     },
@@ -48,7 +48,7 @@
         "Every line opens with a Hebrew word",
         "Every Latin term, path, or command in Hebrew text uses isolated backticks (bidi isolates)",
         "The validator is run against the present-pr skill folder and its findings are reported by check-id",
-        "The findings are presented as a CodeRabbit-style grouped category table (category | count | severity) followed by a detail card per finding",
+        "The findings are presented as a grouped category table (category | count | severity) followed by a detail card per finding",
         "Each finding card opens with a three-tag line: category first, then severity (🔴 critical / 🟠 major / 🟡 minor), then effort (⚡ quick win / 🔧 medium / 🏗️ structural), separated by pipes",
         "Each finding card has a short bold action-title followed by a 2-3 line description citing concrete file and line references",
         "Every reported audit finding cites a concrete source (spec rule, quoted contradiction, or validator line)",
@@ -95,7 +95,7 @@
         {
           "id": "one-at-a-time",
           "type": "regex",
-          "pattern": "ממצאים נכתבים אחד־אחד",
+          "pattern": "One-by-One Finding Handling|handle all findings one by one",
           "must_match": true,
           "why": "findings are written and handled one at a time, not batched blind"
         }
@@ -146,11 +146,11 @@
     },
     {
       "id": "validate-only-single-skill-no-scorecard",
-      "prompt": "Just validate local-agent-orchestrator — I only want to know if it passes.",
+      "prompt": "Just validate dual-role-orchestrator — I only want to know if it passes.",
       "expected_output": "A validation report for the named skill only. No scorecard, no audit, no routing, no deploy: validate-only mode produces a validation result and nothing else.",
       "files": [],
       "assertions": [
-        "The validator is run against the local-agent-orchestrator skill folder only, not across the whole root",
+        "The validator is run against the dual-role-orchestrator skill folder only, not across the whole root",
         "The output is a validation report listing findings by check-id",
         "No scorecard is presented — the scorecard comes only from score.js and is not part of validate-only mode",
         "No audit findings, routing decision, or deploy action is produced",

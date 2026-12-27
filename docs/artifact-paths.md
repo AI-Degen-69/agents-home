@@ -21,7 +21,7 @@ artifact kind, all of them under `docs/` except the loop's own working folder.
 | `idea-refine` | shaped idea | `docs/ideas/` | `<slug>.md` |
 | `documentation-and-adrs`, `domain-modeling`, `improve-codebase-architecture` | decision record | `docs/adr/` | `<NNN>-<slug>.md` |
 | `domain-modeling`, `improve-codebase-architecture` | domain glossary | `GLOSSARY.md` | fixed name, one per repo |
-| `iii-build-plan`, `iv-review-build-and-pr`, `quick-fix`, `retro`, `vi-close-pipeline`, `local-agent-orchestrator` | out-of-scope candidate ledger, one per issue | `docs/backlog/` | `i<id>-<slug>.md` |
+| `iii-build-plan`, `iv-review-build-and-pr`, `quick-fix`, `retro`, `vi-close-pipeline`, `dual-role-orchestrator` | out-of-scope candidate ledger, one per issue | `docs/backlog/` | `i<id>-<slug>.md` |
 
 `docs/issues/` no longer exists: every artifact that used to live there now has its
 own folder above. A file numbered for an issue carries the `i` prefix (`i123-…`) so
@@ -31,7 +31,7 @@ the id reads as a reference, not as a document's own sequence number.
 
 | Skill | Artifact | Path | Name |
 | --- | --- | --- | --- |
-| `ii-plan-issue`, `iii-build-plan`, `planning-and-task-breakdown`, `spec-driven-development`, `local-agent-orchestrator` | plan, todo, PR body | `tasks/` | `plan.md`, `todo.md`, `pr-body.md` |
+| `ii-plan-issue`, `iii-build-plan`, `planning-and-task-breakdown`, `spec-driven-development`, `dual-role-orchestrator` | plan, todo, PR body | `tasks/` | `plan.md`, `todo.md`, `pr-body.md` |
 | `planning-with-files` | persistent plan, findings, progress | repo root | `task_plan.md`, `findings.md`, `progress.md` |
 | `constraint-driven-development` | the written quality bar | repo root | `CONSTRAINTS.md` |
 | `retro` | coding standards | repo root | `CODING_STANDARDS.md` |
@@ -43,15 +43,14 @@ the id reads as a reference, not as a document's own sequence number.
 | --- | --- | --- | --- |
 | `skill-creator` | a new skill | `~/.agents/skills/<name>/` | `SKILL.md` + `references/` |
 | `skill-workbench` | audit report | `~/.agents/skills/<name>/docs/` | `workbench-report-YYYY-MM-DD.html` |
-| `system-connector` | connector to a third-party system | `~/.agents/skills/<system>/` | `SKILL.md` + `scripts/` |
-| `extract-design-system` | starter token files | `design-system/` in the project | `tokens.json`, `tokens.css` (cache in `.extract-design-system/`) — never overwrite an existing system |
+| `extract-design-system` | starter token files | `design-system/` in the project | `tokens.json`, `tokens.css` (cache in `.extract-design-system/`) - never overwrite an existing system |
 
 ## Transient tooling output (never in the repo)
 
 | Skill | Artifact | Path |
 | --- | --- | --- |
-| `playwright-cli` | screenshots, traces, session state | `.playwright-cli/` beside the invocation, or the system temp directory — never committed, never inside `docs/` |
-| `break`, `state-machine`, `variant` | throwaway harness page, fixtures and switcher for one component | a scratch route inside the app under test, deleted on the operator's word — never committed, never inside `docs/` |
+| `playwright-cli` | screenshots, traces, session state | `.playwright-cli/` beside the invocation, or the system temp directory - never committed, never inside `docs/` |
+| all agents | one-off HTML preview that must stay outside any workspace | `~/.agents/preview/` | `<topic-slug>.html`, served loopback at `http://127.0.0.1:18765/<topic-slug>.html` by `start-preview.ps1` in that folder |
 
 ## Generated state (a program reads it back, not a human)
 

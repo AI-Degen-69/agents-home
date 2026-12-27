@@ -70,7 +70,7 @@
         {
  "id": "report-contract",
           "type": "regex",
-          "pattern": "Close Pipeline — Station VI: \\[#<id>",
+          "pattern": "(?:Complete & Closed: \\[#<id> — <Title>\\]|סגירת תהליך — תחנה VI: \\[#<id>)",
           "must_match": true,
  "why": "the report contract is the shipped Station VI closeout template"
         }
@@ -101,7 +101,7 @@
         {
           "id": "ledger-path",
           "type": "regex",
-          "pattern": "noticed-but-not-touching\\.md",
+          "pattern": "docs/backlog/i<id>-<slug>\\.md",
           "must_match": true,
           "why": "the durable per-issue ledger path is the contract other stations point at"
         },

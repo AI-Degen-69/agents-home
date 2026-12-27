@@ -1,0 +1,8 @@
+{
+  "name": "agents-home",
+  "private": true,
+  "description": "Canonical agent home — skills, docs, and validation scripts.",
+  "scripts": {
+    "check": "node scripts/check-all.js"
+  }
+}

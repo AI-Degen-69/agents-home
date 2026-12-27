@@ -106,8 +106,21 @@ test('CSS, ARIA, data-state and package vocabulary are exempt', () => {
     'z-index', 'data-invalid', 'aria-invalid', 'data-disabled', 'data-icon',
     'animate-pulse', 'size-4', 'lucide-react', 'react-router',
     'border-input', 'text-destructive-foreground', 'bg-slate-100',
+    'prefers-reduced-motion', 'scroll-margin-block-start', 'tabular-nums',
+    'focus-visible', 'data-fmt',
   ];
   for (const t of tokens) assert.strictEqual(isNonSkillVocabulary(t), true, `${t} must be exempt`);
+});
+
+test('markdown link examples inside code spans are not treated as file refs', () => {
+  const fx = makeFixtureRoot();
+  try {
+    const r = validateBody(
+      '---\nname: case-x\ndescription: d\n---\n\nUse `[text](url)` for links.\n\n```md\n[label](missing.md)\n```\n\n[a real link](missing.md)\n', fx);
+    assert.strictEqual(finding(r, 'file-refs').severity, 'fail');
+    assert.match(finding(r, 'file-refs').detail, /missing\.md/);
+    assert.doesNotMatch(finding(r, 'file-refs').detail, /url/);
+  } finally { fx.cleanup(); }
 });
 
 test('an unknown skill name that shares a Tailwind prefix still fails end to end', () => {
