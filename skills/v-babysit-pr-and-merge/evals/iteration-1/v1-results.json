@@ -29,7 +29,7 @@
             "type": "regex",
             "pass": true,
             "detail": "matched /No full quotes of bot comments/i",
-            "why": "raw CodeRabbit text must never be dumped into the operator chat"
+            "why": "raw comment text must never be dumped into the operator chat"
           },
           {
             "id": "critical-first",
@@ -74,18 +74,18 @@
       "pass_rate": 1
     },
     {
-      "case_id": "review-already-posted-skips-countdown",
+      "case_id": "review-coverage-before-triage",
       "static": {
         "total": 3,
         "passed": 3,
         "failed": 0,
         "results": [
           {
-            "id": "countdown-skippable",
+            "id": "reuse-station-iv-review",
             "type": "regex",
             "pass": true,
-            "detail": "matched /skip the entire 5m . 4m . 3m . 2m . 1m countdown/i",
-            "why": "waiting out 5 minutes on a review that already landed is wasted wall-clock time"
+            "detail": "matched /Reuse Station IV's review when the PR came through/i",
+            "why": "already-reviewed code must not be reviewed from scratch"
           },
           {
             "id": "api-only-extraction",
@@ -95,17 +95,17 @@
             "why": "extraction is programmatic only, never by eyeballing rendered PR HTML"
           },
           {
-            "id": "proceeds-to-extraction",
+            "id": "proceeds-to-step-2",
             "type": "regex",
             "pass": true,
-            "detail": "matched /proceed directly to Step 2 extraction & triage/i",
-            "why": "skipping the countdown must not stall the station"
+            "detail": "matched /proceed directly to Step 2/i",
+            "why": "the coverage check must not stall the station"
           }
         ]
       },
       "live": [
         {
-          "assertion": "The run reaches triage instead of idling when review content already exists",
+          "assertion": "The run reaches triage instead of re-reviewing already-reviewed code",
           "status": "not-run",
           "reason": "requires live repo + gh run"
         }
@@ -151,8 +151,8 @@
             "id": "no-raw-comment-text",
             "type": "regex",
             "pass": true,
-            "detail": "matched /Never dump raw CodeRabbit text/i",
-            "why": "raw bot text stays on GitHub, never in the operator chat"
+            "detail": "matched /Never dump raw review text/i",
+            "why": "raw comment text stays on GitHub, never in the operator chat"
           }
         ]
       },

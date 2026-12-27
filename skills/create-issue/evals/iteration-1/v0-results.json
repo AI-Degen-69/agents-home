@@ -3,8 +3,8 @@
     "skill": "skills\\create-issue\\SKILL.md",
     "graded_at": "2026-09-27T22:45:59.829Z",
     "cases": 4,
-    "static_assertions": 16,
-    "static_passed": 16,
+    "static_assertions": 12,
+    "static_passed": 12,
     "static_failed": 0,
     "static_pass_rate": 1,
     "live_assertions": "excluded from rate (not-run)"
@@ -13,8 +13,8 @@
     {
       "case_id": "raw-idea-to-published-issue",
       "static": {
-        "total": 8,
-        "passed": 8,
+        "total": 4,
+        "passed": 4,
         "failed": 0,
         "results": [
           {
@@ -39,34 +39,6 @@
             "why": "the ready-for-agent label is the intake quality bar downstream stations read"
           },
           {
-            "id": "coderabbit-request-posted",
-            "type": "regex",
-            "pass": true,
-            "detail": "matched /post the canonical `@coderabbitai plan` prompt/i",
-            "why": "the plan request is what primes Station II while the operator is still in Station I"
-          },
-          {
-            "id": "coderabbit-body-not-file",
-            "type": "regex",
-            "pass": true,
-            "detail": "matched /Post the prompt body, never the file/i",
-            "why": "passing the reference doc as-is would publish a wrapper and bury the mention in a code block"
-          },
-          {
-            "id": "coderabbit-skip-trivial",
-            "type": "regex",
-            "pass": true,
-            "detail": "matched /Skip the request for a genuinely trivial issue/i",
-            "why": "a docs/typo-only issue gets nothing back from phases and test cases"
-          },
-          {
-            "id": "coderabbit-retry-once",
-            "type": "regex",
-            "pass": true,
-            "detail": "matched /retry once[\\s\\S]{0,220}lowercase/i",
-            "why": "a capitalized mention returns no plan; the retry is the recovery path"
-          },
-          {
             "id": "hebrew-report-contract",
             "type": "regex",
             "pass": true,
@@ -83,11 +55,6 @@
         },
         {
           "assertion": "The issue is published with the ready-for-agent label via gh",
-          "status": "not-run",
-          "reason": "requires live repo + gh run"
-        },
-        {
-          "assertion": "The CodeRabbit plan request is posted as its own issue comment, starting with the lowercase mention",
           "status": "not-run",
           "reason": "requires live repo + gh run"
         },
@@ -161,36 +128,31 @@
       "pass_rate": 1
     },
     {
-      "case_id": "docs-only-idea-skips-plan-request",
+      "case_id": "docs-only-idea-publishes-normally",
       "static": {
         "total": 2,
         "passed": 2,
         "failed": 0,
         "results": [
           {
-            "id": "trivial-skip-rule",
+            "id": "publish-immediately",
             "type": "regex",
             "pass": true,
-            "detail": "matched /docs/typo/comment-only/i",
-            "why": "the skip rule must name the class of issue it applies to, not leave it to taste"
+            "detail": "matched /(Publish immediately|No waiting for approval)/i",
+            "why": "publication must not stall on a draft-approval pause"
           },
           {
-            "id": "skip-keeps-publishing",
+            "id": "report-contract",
             "type": "regex",
             "pass": true,
-            "detail": "matched /publish, report, and move on/i",
-            "why": "the skip applies to the plan request only — the issue is still published and reported"
+            "detail": "matched /Chat Output Contract/i",
+            "why": "the closeout report is a hard contract of this skill"
           }
         ]
       },
       "live": [
         {
           "assertion": "The README typo issue is published with the ready-for-agent label",
-          "status": "not-run",
-          "reason": "requires live repo + gh run"
-        },
-        {
-          "assertion": "No @coderabbitai comment is posted on the trivial issue",
           "status": "not-run",
           "reason": "requires live repo + gh run"
         },
@@ -233,11 +195,6 @@
         },
         {
           "assertion": "No ready-for-agent issue is published from a casual remark",
-          "status": "not-run",
-          "reason": "requires live repo + gh run"
-        },
-        {
-          "assertion": "No @coderabbitai comment is posted",
           "status": "not-run",
           "reason": "requires live repo + gh run"
         },

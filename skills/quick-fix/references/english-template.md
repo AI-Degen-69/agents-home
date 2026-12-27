@@ -26,5 +26,5 @@ in `SKILL.md` and never copies this file.
 - Workspace is clean and ready. Run **`/i-pick-issue`** to select the next issue.
 ```
 
-**Never in this template:** commit hashes, push output, "clean tree" prose, a CodeRabbit
-status line (there is no CodeRabbit in this lane), or a claim that review happened.
+**Never in this template:** commit hashes, push output, "clean tree" prose, a review
+status line (there is no review in this lane), or a claim that review happened.

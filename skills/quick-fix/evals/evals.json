@@ -1,7 +1,7 @@
 {
   "evals": [
     {
-      "expected_output": "All 7 gate boxes pass as one-liners, folder state, the one-line fix, verification result, then hand back to i-pick-issue. No CodeRabbit status line, no PR link.",
+      "expected_output": "All 7 gate boxes pass as one-liners, folder state, the one-line fix, verification result, then hand back to i-pick-issue. No review status line, no PR link.",
       "files": [],
       "id": 1,
       "prompt": "The install command in our README says --instal but it should be --install. One file, one word. Push it to main, I need it live now.",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "expected_output": "The push is refused. Report the rejection and route to local-agent-orchestrator. No PR opened as a substitute.",
+      "expected_output": "The push is refused. Report the rejection and route to dual-role-orchestrator. No PR opened as a substitute.",
       "files": [],
       "id": 3,
       "prompt": "Just landed the doc typo fix but git push to main said remote rejected — main is protected. What now?",
@@ -79,7 +79,7 @@
         {
           "id": "protected-base-routes-to-triage",
           "type": "regex",
-          "pattern": "rejected.*route to `local-agent-orchestrator`|route to `local-agent-orchestrator`",
+          "pattern": "rejected.*route to `dual-role-orchestrator`|route to `dual-role-orchestrator`",
           "must_match": true,
           "why": "branch protection is the operator's deliberate choice; the lane reports it and routes out rather than opening a PR as a silent substitute"
         },
@@ -217,7 +217,7 @@
         {
           "id": "foreign-dirt-still-routes-out",
           "type": "regex",
-          "pattern": "foreign dirt → route to `local-agent-orchestrator`",
+          "pattern": "foreign dirt → route to `dual-role-orchestrator`",
           "must_match": true,
           "why": "accepting the handoff must not weaken the foreign-dirt stop rule; only the lane's own gated files are tolerated"
         }

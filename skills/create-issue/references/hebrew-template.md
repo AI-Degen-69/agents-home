@@ -19,7 +19,6 @@ in `SKILL.md` and never copies this file.
 ## 🏷️ פרטים:
 - **משימה (Issue):** [#<id> - <title>](<url-issue>)
 - **תוויות:** [תוויות שהוחלו, למשל `feature`, `enhancement`, או `quick-fix`]
-- **תוכנית CodeRabbit:** [התבקשה תוכנית / דולג עקב היקף זעיר]
 
 ---
 

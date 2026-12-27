@@ -32,7 +32,8 @@ scripts/inventory.js emit them verbatim.
 | Rule | Check | Check-id | Severity |
 |---|---|---|---|
 | Every backticked kebab-case skill name must resolve to a real skill folder in the skills root — no phantom references | Token scan against skills root | `phantom-skill-refs` | fail |
-| The same rule applies to `docs/*.md` — a doc naming a missing skill sends an agent after a path that is not there | `node validate.js --docs` | `doc-phantom-skill-refs` | fail |
+| The same rule applies to `docs/*.md` - a doc naming a missing skill sends an agent after a path that is not there | `node validate.js --docs` | `doc-phantom-skill-refs` | fail |
+| No copied skill folder inside a skill - a second copy goes stale and breaks harness loading | `evals/snapshots` must not exist; baselines come from a git worktree | `no-snapshot-dirs` | fail |
 
 Heuristic: only tokens shaped `word-word[-word...]` (2+ hyphen-separated parts,
 lowercase) are treated as skill refs; slash commands, paths, and prose are exempt.

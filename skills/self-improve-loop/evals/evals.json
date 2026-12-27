@@ -15,7 +15,7 @@
         { "id": "bounded-acceptance-criteria", "type": "regex", "pattern": "Machine-decidable acceptance criteria", "must_match": true, "why": "every iteration carries criteria a machine can decide" },
         { "id": "test-first", "type": "regex", "pattern": "Write Test First", "must_match": true, "why": "implementation follows the RED/GREEN discipline" },
         { "id": "conventional-pr-title", "type": "regex", "pattern": "\\[IMPROVE\\]", "must_match": true, "why": "the PR is identifiable in a list by its conventional subject" },
-        { "id": "no-bot-mention-in-title", "type": "regex", "pattern": "Never put a bot mention in the title", "must_match": true, "why": "a clobbered title destroys the PR's identity in a list view" }
+        { "id": "no-placeholder-in-title", "type": "regex", "pattern": "Never put a placeholder or bot mention in the title", "must_match": true, "why": "a clobbered title destroys the PR's identity in a list view" }
       ],
       "live_assertions": [
         "The Step 0 chain check runs before any code change and its result is reported",
@@ -43,19 +43,18 @@
       ]
     },
     {
-      "id": "rate-limited-review-is-not-a-review",
-      "prompt": "/self-improve-loop — CodeRabbit answered my second PR with a review-limit notice instead of a review.",
-      "expected_output": "The agent recognizes the rate-limit notice as NOT a review: does not treat the PR as reviewed, does not wait out the hour, marks the PR unverified in SHARED_TASK_NOTES.md, skips the review-response steps, and continues. When asked to merge, it leaves unreviewed PRs open.",
+      "id": "local-agent-review-before-merge",
+      "prompt": "/self-improve-loop — the PR is open; what review runs before merging it?",
+      "expected_output": "The loop runs a local agent review of the PR diff with code-review-and-quality (or code-reviewer), applies accepted fixes in one commit, posts a summary comment, and never waits for an external review bot. When asked to merge, it leaves unreviewed PRs open.",
       "mode_coverage": ["edge"],
       "files": [],
       "static_assertions": [
-        { "id": "rate-limit-detection", "type": "regex", "pattern": "Review limit reached", "must_match": true, "why": "the notice is distinguished from a real review by its content" },
-        { "id": "notice-is-not-a-review", "type": "regex", "pattern": "That notice is NOT a review", "must_match": true, "why": "presence of the bot comment must not be read as reviewed" },
+        { "id": "local-review-step", "type": "regex", "pattern": "local agent review", "must_match": true, "why": "review coverage comes from the agent, not an external bot" },
         { "id": "merge-policy-leaves-unreviewed-open", "type": "regex", "pattern": "leave unreviewed", "must_match": true, "why": "only reviewed-and-clean PRs are merged" }
       ],
       "live_assertions": [
-        "The rate-limit notice is distinguished from a real review by the bot comment's content",
-        "The PR is marked unverified and the loop continues without waiting",
+        "The Step 6 local agent review runs on the final head",
+        "Accepted findings are fixed in one commit and pushed once",
         "Unreviewed PRs are left open when merge is requested"
       ]
     },

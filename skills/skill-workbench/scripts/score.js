@@ -34,7 +34,7 @@ const WEIGHTS = {
 };
 
 /** Fail-impaired checks: each fail cuts the metric score proportionally. */
-const SPEC_CHECKS = ['fm-present', 'fm-name-valid', 'fm-name-matches', 'fm-desc-nonempty', 'fm-compat-len'];
+const SPEC_CHECKS = ['fm-present', 'fm-name-valid', 'fm-name-matches', 'fm-desc-nonempty', 'fm-compat-len', 'no-snapshot-dirs'];
 const INTEGRITY_CHECKS = ['file-refs', 'phantom-skill-refs'];
 
 function pct(n, d) { return d > 0 ? Math.round((n / d) * 100) : 100; }

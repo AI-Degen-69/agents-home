@@ -111,14 +111,14 @@ Dead or zombie code tied to the merged work (unused modules, superseded APIs, or
 
     `git merge --ff-only origin/main` syncs the base branch where `git pull --ff-only` dead-ends on a dirty runtime artifact.
 3. Handle dead code per Section 6.
-4. **Docs-only sweeps skip the PR.** When the entire change is markdown deletions/relocations or archived HTML under `docs/` — no code, tests, config, or runtime touched — commit and push straight to the base branch. No feature branch, no PR, no CodeRabbit round: a review cycle on a doc move buys nothing and the operator has said so.
+4. **Docs-only sweeps skip the PR.** When the entire change is markdown deletions/relocations or archived HTML under `docs/` — no code, tests, config, or runtime touched — commit and push straight to the base branch. No feature branch, no PR, no review cycle: a review on a doc move buys nothing and the operator has said so.
 5. Commit(s), keeping concerns separate:
    - `chore: prune closed-issue artifacts (#<id>)` for deletions/relocations/staged keepers.
    - `refactor: remove dead code from #<id>` if Section 6 fired.
    - If foreign dirt exists (files you did not touch), commit ONLY your files and list the foreign paths in the report — never bundle strangers.
    - **Re-verify the checkout in the same command as the commit**, not minutes earlier: `git branch --show-current` + `git status --porcelain`. A concurrent actor (another agent session on the same clone) can switch the checkout to a feature branch between your gate checks and your commit, and the push then lands on their branch. If that already happened, recover with `references/concurrent-git-state-recovery.md`.
 
-5. **When the base branch is PR-protected, the sweep ships as its own PR.** Same rules as any change: branch off the base, deletions only (plus the blast-radius line and, if needed, the ledger disposition), one review round, merge, then fast-forward. CodeRabbit fires on request only — post `@coderabbitai review` as its own comment, check once for an existing review, then count down 5m → 1m. A `Review rate limited` check status is a quota answer, not a pass: run the fallback review yourself, post it as a PR comment, and say so honestly in the report.
+5. **When the base branch is PR-protected, the sweep ships as its own PR.** Same rules as any change: branch off the base, deletions only (plus the blast-radius line and, if needed, the ledger disposition), one review round, merge, then fast-forward. Review coverage comes from an agent `code-reviewer` run on the PR diff; post its summary as a PR comment and state the coverage honestly in the report.
 
    Fallback review checklist for a sweep PR — each line is a claim to verify, not a formality:
    1. **Scope** — `gh pr view <n> --json files` lists only the intended paths; a foreign dirty artifact (`data/*.db`, telemetry) showing in `git diff origin/main` must be absent from the PR's file list.

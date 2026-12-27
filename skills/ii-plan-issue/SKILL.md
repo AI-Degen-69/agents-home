@@ -22,7 +22,7 @@ This skill implements **Station II (Define & Plan)** of the 6-station pipeline (
 
 ### Option A: Invoked with an Issue Number (e.g. `/ii-plan-issue 42`)
 1. **Fetch Issue Details:** Run `gh issue view <number> --comments` — title, body, labels, and all discussion comments.
-2. **Check tree clean first:** Run `git status --short --branch`. Dirt that belongs to this issue is expected here - plan against it. Unattributable dirt stops the run: route to `local-agent-orchestrator` before claiming or branching.
+2. **Check tree clean first:** Run `git status --short --branch`. Dirt that belongs to this issue is expected here - plan against it. Unattributable dirt stops the run: route to `dual-role-orchestrator` before claiming or branching.
 3. **Claim the Issue:** Run `gh issue edit <number> --add-assignee @me` to signal work has begun.
 4. **Create the feature branch:** see canonical rule in Step 0B (`i<number>/<slug>` from the issue title, e.g. issue #69 `Increase button size` → `i69/increase-button-size`).
 5. Set this issue as the primary planning target.
@@ -31,7 +31,7 @@ This skill implements **Station II (Define & Plan)** of the 6-station pipeline (
 1. **Fetch All Open Issues:** Run `gh issue list --state open --limit 50`.
 2. **Group Logically:** Identify project areas (labels or codebase architecture).
 3. **Recommend exactly one issue:** highest-priority first (unblockers and core dependencies, then quick wins), with a one-line rationale.
-4. **Proceed immediately — do not pause to ask.** Invoking `/ii-plan-issue` with no arguments **is** the operator's consent to auto-pick the recommended issue, claim it, and branch — a second confirmation would defeat the mode. Check tree clean (`git status --short --branch`, dirty → `local-agent-orchestrator`), then **check the starting branch**: you must be on the base branch (`master`/`main`). On a feature branch — even a clean one with unpushed commits — stop and route to `local-agent-orchestrator`: Step 0B branches from the current HEAD, so a new issue's branch would inherit that other work's commits. Only from the base branch: claim the recommended issue (`gh issue edit <number> --add-assignee @me`), create the feature branch per Step 0B (`i<number>/<slug>` from the issue title), and go straight to Section 2 on it. The consent covers the claim and the branch only — never a scope expansion, and the report still names which issue was auto-picked so the operator can redirect.
+4. **Proceed immediately — do not pause to ask.** Invoking `/ii-plan-issue` with no arguments **is** the operator's consent to auto-pick the recommended issue, claim it, and branch — a second confirmation would defeat the mode. Check tree clean (`git status --short --branch`, dirty → `dual-role-orchestrator`), then **check the starting branch**: you must be on the base branch (`master`/`main`). On a feature branch — even a clean one with unpushed commits — stop and route to `dual-role-orchestrator`: Step 0B branches from the current HEAD, so a new issue's branch would inherit that other work's commits. Only from the base branch: claim the recommended issue (`gh issue edit <number> --add-assignee @me`), create the feature branch per Step 0B (`i<number>/<slug>` from the issue title), and go straight to Section 2 on it. The consent covers the claim and the branch only — never a scope expansion, and the report still names which issue was auto-picked so the operator can redirect.
 
 ### If `gh` fails (not authenticated, offline, or issue not found)
 Stop the issue-dependent steps. Say in plain language exactly what failed, and ask the user for the issue number/title (or to run `gh auth login`). **Never fabricate issue content and never plan from imagined data (do not invent content).**
@@ -65,8 +65,8 @@ Three outcomes:
    cannot mislead a later session.
 3. **Labeled and Tiny** → run the **7-box gate** in `quick-fix`. A Tiny issue may still be the
    wrong lane: right-sizing measures size, the gate measures risk. All 7 pass → tell the operator
-   in one line that this looks like a quick fix (push straight to `main`, no PR, no reviews, no
-   CodeRabbit) and ask whether to take it. They choose: **yes** → hand off to `quick-fix`
+   in one line that this looks like a quick fix (push straight to `main`, no PR, no reviews)
+   and ask whether to take it. They choose: **yes** → hand off to `quick-fix`
    **with your 7-box verdict** so it re-checks only size and its own diff instead of re-reading
    the issue, and stop this station; **no, or any box fails** → continue to Step 0A as normal,
    and if any box failed remove the label so a later session is not misled.
@@ -75,28 +75,19 @@ Three things are deliberately still not offered here, because at this point the 
 almost nothing: a new test required, no runnable verification command, or an undecided approach.
 Those are boxes 5, 6, and 7 — failing them is not a near miss.
 
-### Step 0A: Resolve Open Questions from Code & Consult CodeRabbit Plan
+### Step 0A: Resolve Open Questions from Code
 0. **Handle stale plans before intake:** The planning set is issue-scoped. Inspect the header of `tasks/plan.md` (`Branch: ... | Issue: #...`), `tasks/todo.md`, `tasks/pr-body.md`, and any root `CONSTRAINTS.md` whose header names a branch or issue. If any names another issue that is already merged or closed, replace the whole set wholesale for the new issue — a leftover checklist of `[x]` marks or a finished issue's constraints misread as this issue's progress at Station III. Reconciling produces a contradictory document. The write guard's refusal is sticky: a full re-read does NOT clear it — clear the file through the terminal (`rm`) and write fresh.
-1. **Check for CodeRabbit Plan in comments:** Look at the discussion comments fetched via `gh issue view <number> --comments`. If a plan comment from `coderabbitai` exists:
-   - **Read it once, not twice:** the comment carries the plan twice — a rendered copy first, then a byte-identical echo inside an HTML comment (`<!-- <rawResChunk><planningResult> … -->`). Ignore the echo; it only doubles context cost.
-   - **Map CodeRabbit's layout to ours:** it keeps its own template (Summary / Design Choices / Implementation Steps with Phases+Tasks / Ticket Summary / Codebase Summary / File-Level Change Summary / Notes for follow-up agents). Mine those sections; do not wait for our section names to appear.
-   - **Extract skeleton & seams:** treat its task phases, affected files, and seam pointers as scaffolding to save discovery time.
-   - **Resolve assumptions & drift:** read its Assumptions/Risks or Design-Choice rationales. Anything it flagged as uncertain, any reference it left dangling (e.g. "Apply Assumption 1" with no Assumption 1 defined), and any contradiction it found between the issue text and the code is an **open question to resolve from the code — treat it as `[UNVERIFIED]`, never as fact.**
-   - **Borrow test cases:** note the exact test assertions and regression test files it specified for use in Step 3 (`CONSTRAINTS.md`) and Step 6 (`tasks/plan.md`).
-   - **Enforce simplicity (Rule 4):** its suggestions are non-binding. It usually over-splits — merge its task list into 3–4 atomic tasks and drop invented abstractions or new files nothing requires.
-   - **Verify, don't assume (Rule 6):** spot-check every file path, symbol, and line number it cites against the live codebase before adopting any of it. Issue line numbers are stale by default in an active repo; file paths and symbol names are the stable part — lock paths in the interface contract and re-derive line numbers at build time, recording each resolved location in the plan so Station III does not re-derive them.
-   - **A cited definition site can already be gone:** an earlier merge may have replaced the literal with an import to the canonical module. Verify the literal still exists before counting a site as work — a vanished site shrinks the task, and an assumed site sends the build hunting for code that is already correct.
-   - **A stale plan can claim missing infrastructure that exists in broken form.** When the plan says "the harness/test does not support X" or "no test covers Y", open the file before adopting the claim — the reality may be a dead implementation (a setter that never reaches its target, a parameter accepted and ignored), which changes the task from "add" to "repair" and changes the task's size.
-   - **Cost the intake once:** record a three-line note in `tasks/plan.md` — what was adopted from its plan, what was rejected and why, and what stayed `[UNVERIFIED]` — so Stations III–V never re-read that comment.
-   - **Budget the fetch:** a CodeRabbit plan comment routinely runs to tens of thousands of characters and overflows the terminal capture window. Fetch proactively to a scratch file (`gh issue view <n> --json comments > <scratch>/i<n>-comments.json`) and page the JSON with code — lossless, and cheaper than discovering truncation or re-running `gh issue view`, which pays the whole cost again. Write the scratch file to a path the code runner can read natively — a bash `/tmp` write is invisible to Windows Python in `execute_code`; copy it to a native path (the Hermes scratch dir) before paging.
-   - **Record every `[UNVERIFIED]` with its resolution as you verify it:** when you resolve one against live code during Step 0A, write the answer into the plan intake note immediately (e.g. `renderServiceHeader` not in `module.exports` → the harness must drive state through the click handler). An unresolved list is useless to Station III; a resolved one stops it re-deriving the same answers.
-   - **Reject a CodeRabbit guard whose branch cannot fire on this host** rather than adopting it because it looks defensive. The plan is input, not authority — a condition that is always true or always false in practice adds untested code paths and tests that cannot fail.
-   - **Never leave a removed symbol's name in a new comment.** A comment that says "replaces the old #foo" puts the literal string `#foo` back into the file, so any later guard that asserts the old name is absent (`assert "foo" not in html`) fails on your own annotation. Describe the replacement by role ("replaces the two separate buttons"), not by the identifiers being removed.
+1. **Mine the issue and its comments.** Read the issue text and every comment fetched via `gh issue view <number> --comments`. Any plan, checklist, or assumption in the comments is non-binding input. Verify every file path, symbol, and line number against the live codebase before adopting it. Issue line numbers are stale by default; file paths and symbol names are the stable part. Record every uncertain claim as `[UNVERIFIED]` and resolve it from the code during this step.
+   - **A cited definition site can already be gone:** an earlier merge may have replaced the literal with an import to the canonical module. Verify the literal still exists before counting a site as work.
+   - **Check claims of missing infrastructure against the file.** A comment may claim the harness or test does not support X while the reality is a dead implementation; open the file before adopting the claim.
+   - **Reject a guard whose branch cannot fire on this host** — a condition that is always true or always false adds untested code paths and tests that cannot fail.
+   - **Never leave a removed symbol's name in a new comment.** A comment that says "replaces the old #foo" puts `#foo` back into the file and fails any later absence guard. Describe the replacement by role.
+   - **Record every `[UNVERIFIED]` with its resolution as you verify it** so Station III does not re-derive the same answers.
 - **Planning a sub-issue: mine the parent first.** A sub-issue's own text can leave its scope boundary ambiguous — its verify line may describe a state that belongs to a sibling task in the split. The parent issue's comments usually carry the operator's locked task breakdown (which task owns which move, in what order); read them before treating any child-issue statement as final scope.
 - **Check a new guard test's state at THIS PR's merge.** A guard that scans sites a *later* task will move is red at this PR's merge, and CI gates on the full suite (check the repo's CI config for what the merge gate runs) — the red test blocks the merge. Resolve the three designs with the operator before locking the test's contract: land it red (owner merges by override), pin the current violations as a baseline the later tasks shrink, or pull the moves into this PR. Each choice changes what the test asserts. Record the chosen design in `CONSTRAINTS.md` as deliberate, not a regression, so Stations IV–V do not "fix" it.
 
 2. **Resolve Open Questions (needs-answers flag):** If the issue carries the `needs-answers` label or an **Open questions** section:
-   - For each open question, first try to resolve it **from the code** (and CodeRabbit's codebase analysis) — read the relevant paths, check how similar cases are handled in the repo.
+   - For each open question, first try to resolve it **from the code** — read the relevant paths, check how similar cases are handled in the repo.
    - Fold each resolved answer into the plan as planning input; record the resolved answers in `tasks/plan.md` so the reasoning survives the session.
    - Ask the operator **only what is genuinely unresolvable from code** — one focused batch, before Step 1. Never re-ask what the issue already answers.
    - **Verify a grep-based acceptance criterion against live code before locking it.** An acceptance line like "grep returns no references" is unreachable when the searched word is shared vocabulary — the same token names the retired path and a surviving unrelated mechanism (an order-book depth ladder vs. the retired strategy). Grep first: if hits survive that demonstrably are not the removed thing, the criterion can never reach zero — refine it in the plan to the enumerated symbols of the removed path and record the refinement as the acceptance bar.
@@ -112,7 +103,7 @@ Branch format is `i<number>/<slug>` from the current HEAD. Derive `<slug>` from 
    the branch then sits checked out there, `git worktree add <path> <branch>` fails with
    'already used by worktree', and the recovery checkout dance touches the operator's live
    tree. Every later station runs inside that worktree.
-1. Tree was already checked clean in Section 1 — if dirty now, stop and route to `local-agent-orchestrator` before branching.
+1. Tree was already checked clean in Section 1 — if dirty now, stop and route to `dual-role-orchestrator` before branching.
 2. Run `git branch --show-current` — if already on the issue's branch reuse it, including under the repo's own naming convention (an operator-created worktree or repo-specific format beats the canonical `i<number>/<slug>`; the repo's AGENTS.md outranks this skill).
 3. Else if the branch exists locally or on remote (`git branch --list` / `git ls-remote --heads origin`), checkout it (`git switch <branch>`, fallback `git checkout <branch>`).
 4. Else create it from HEAD (`git switch -c i<number>/<slug>`, fallback `git checkout -b i<number>/<slug>`).
@@ -123,7 +114,7 @@ Load specialized skills that match the classified task type (and only skills tha
 
 | Task type | Planning skills |
 |---|---|
-| Design/UI | `frontend-ui-engineering`, `frontend-design`, `tailwind-design-system`, `extract-design-system`, `better-interface` (only to diagnose an existing interface before planning the fix) |
+| Design/UI | `frontend-ui-engineering`, `frontend-design`, `tailwind-design-system`, `modern-web-guidance`, `extract-design-system`, `better-interface` (only to diagnose an existing interface before planning the fix) |
 | API/Backend | `api-and-interface-design` |
 | Debug | `debugging-and-error-recovery`, `doubt-driven-development` |
 | Performance | `performance-optimization` |

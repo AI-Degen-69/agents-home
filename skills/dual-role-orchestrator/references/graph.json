@@ -1,0 +1,504 @@
+{
+  "source": "models.md + capability.md",
+  "nodes": [
+    {
+      "id": "AG-2",
+      "kind": "model",
+      "name": "Claude Opus 5.5",
+      "harness": "Antigravity",
+      "grade": "S+",
+      "effort": "Low / Medium / High",
+      "plan": "Pro, Ultra, Enterprise",
+      "status": "live",
+      "note": "AA 52 High / 48 Medium / 35 Low; TB 4.0 66.4% vendor; the picker stops at High"
+    },
+    {
+      "id": "AG-3",
+      "kind": "model",
+      "name": "Claude Sonnet 5.5",
+      "harness": "Antigravity",
+      "grade": "A",
+      "effort": "Low / Medium / High",
+      "plan": "Pro, Ultra, Enterprise",
+      "status": "live",
+      "note": "AA 41 High / 30 Medium / 25 Low; executor-capable; no Extra tier in the picker"
+    },
+    {
+      "id": "AG-5",
+      "kind": "model",
+      "name": "Gemini 4 Neon",
+      "harness": "Antigravity",
+      "grade": "S+",
+      "effort": "Low / Medium / High / Extra",
+      "plan": "Pro, Ultra",
+      "status": "live",
+      "note": "AA 61 Extra / 60 High / 55 Medium / 44 Low; #1 AA Coding Agent Index 58.6; AutomationBench 56.3; 32% cheaper than Carbon at High; 512K ctx on this harness"
+    },
+    {
+      "id": "AG-6",
+      "kind": "model",
+      "name": "Gemini 4 Argon",
+      "harness": "Antigravity",
+      "grade": "S",
+      "effort": "Low / Medium / High",
+      "plan": "Pro†, Ultra",
+      "status": "live",
+      "note": "AA 50 High / 48 Medium; slowest row at 26.2 min/task, $4/$20; planner-capable"
+    },
+    {
+      "id": "AG-7",
+      "kind": "model",
+      "name": "Gemini 4 Hydrogen",
+      "harness": "Antigravity",
+      "grade": "S+",
+      "effort": "Low / Medium / High / Extra",
+      "plan": "Pro, Ultra",
+      "status": "live",
+      "note": "AA 54 Extra / 51 High / 41 Medium / 27 Low; TB 4.1 57%; $1.50/$7.50"
+    },
+    {
+      "id": "AG-10",
+      "kind": "model",
+      "name": "Gemini 4 Carbon",
+      "harness": "Antigravity",
+      "grade": "S+",
+      "effort": "Low / Medium / High",
+      "plan": "Ultra only",
+      "status": "live",
+      "note": "AA 60 highest; the strongest planner listed; Ultra only, so it reads Unavailable on Pro"
+    },
+    {
+      "id": "BUCKET:claude-gpt",
+      "kind": "bucket",
+      "name": "claude-gpt quota"
+    },
+    {
+      "id": "BUCKET:gemini",
+      "kind": "bucket",
+      "name": "gemini quota"
+    },
+    {
+      "id": "FB-4",
+      "kind": "model",
+      "name": "DeepSeek V4.1 Flash",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "2 h",
+      "plan": "",
+      "status": "live",
+      "note": "no v5.0 index for this build; 32 from the 1017 refresh is the ceiling proxy; 2 h, the cheapest B slice on the board"
+    },
+    {
+      "id": "FB-5",
+      "kind": "model",
+      "name": "DeepSeek V4.1 Flash Fast",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "3 h",
+      "plan": "",
+      "status": "live",
+      "note": "same model, faster serving, 3 h for the same cell"
+    },
+    {
+      "id": "FB-6",
+      "kind": "model",
+      "name": "Muse Spark 1.3",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "3 h",
+      "plan": "",
+      "status": "live",
+      "note": "AA 36 on v5.0.1; multimodal reasoning, 1M ctx; 3 h"
+    },
+    {
+      "id": "FB-8",
+      "kind": "model",
+      "name": "GPT-6 Luna",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "4 h",
+      "plan": "",
+      "status": "live",
+      "note": "AA 28 max; TB 4.0 13%; TTFT ~113 s; knowledge work only, not agentic coding; 4 h"
+    },
+    {
+      "id": "FB-9",
+      "kind": "model",
+      "name": "Claude Haiku 5.5",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "6 h",
+      "plan": "",
+      "status": "live",
+      "note": "AA 36 max; the 100k-context variant here; 440M tokens/task, so 6 h burns fast"
+    },
+    {
+      "id": "FB-13",
+      "kind": "model",
+      "name": "Muse Ember",
+      "harness": "Freebuff",
+      "grade": "B",
+      "effort": "6 h",
+      "plan": "",
+      "status": "live",
+      "note": "Meta, 9 Nov 2026; AA 36 max / 34 xhigh, #2 of 40 in its price class; 1M ctx, $0.10/$0.50, 3.0 min/task, 115M tokens; 6 h"
+    },
+    {
+      "id": "IN-1",
+      "kind": "model",
+      "name": "Mercury 3",
+      "harness": "inception",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "Diffusion LLM, 1M ctx; probe: TTFT 0.71s, 415 tok/s, clean tool calls; no AA page; family prior 11-12"
+    },
+    {
+      "id": "OC-2",
+      "kind": "model",
+      "name": "Big Pickle",
+      "harness": "OpenCode",
+      "grade": "B",
+      "effort": "none",
+      "plan": "",
+      "status": "live",
+      "note": "No AA page; indie Omniscience +43, SWE Atlas 50.8% — best free knower, mid coder"
+    },
+    {
+      "id": "OC-3",
+      "kind": "model",
+      "name": "DeepSeek V4.1 Flash",
+      "harness": "OpenCode",
+      "grade": "B",
+      "effort": "Low / High / Max",
+      "plan": "",
+      "status": "live",
+      "note": "AA 32 via 1017 proxy; strongest free coder; 200K ctx"
+    },
+    {
+      "id": "OC-5",
+      "kind": "model",
+      "name": "MiMo V2.6 Flash",
+      "harness": "OpenCode",
+      "grade": "B",
+      "effort": "Low → Max",
+      "plan": "",
+      "status": "live",
+      "note": "AA 27; TB 4.0 24.2% — weak on long agentic suites"
+    },
+    {
+      "id": "OC-6",
+      "kind": "model",
+      "name": "Nemotron 3.5 Lightning",
+      "harness": "OpenCode",
+      "grade": "C",
+      "effort": "none",
+      "plan": "",
+      "status": "live",
+      "note": "AA 6; 292 tok/s — fastest, probe only"
+    },
+    {
+      "id": "OC-7",
+      "kind": "model",
+      "name": "Nemotron 3.5 Super VL",
+      "harness": "OpenCode",
+      "grade": "C",
+      "effort": "Low → Extra High",
+      "plan": "",
+      "status": "live",
+      "note": "AA 14; 170M output tokens/task — very verbose"
+    },
+    {
+      "id": "OC-8",
+      "kind": "model",
+      "name": "hy4-flash",
+      "harness": "OpenCode",
+      "grade": "C",
+      "effort": "—",
+      "plan": "",
+      "status": "live",
+      "note": "No benchmark; probe answered in 7s — unproven"
+    },
+    {
+      "id": "OR-2",
+      "kind": "model",
+      "name": "ERNIE 5.5 Flash Preview",
+      "harness": "openrouter",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "280B total / 14B active, 1M ctx, Apache 2.0 weights \"soon\"; self-described mid-training checkpoint, benchmarks only as an image, no AA page; 2.2s probe"
+    },
+    {
+      "id": "OR-3",
+      "kind": "model",
+      "name": "Nemotron 3 Ultra",
+      "harness": "openrouter",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "AA 12"
+    },
+    {
+      "id": "OR-4",
+      "kind": "model",
+      "name": "Nemotron 3.5 Super VL",
+      "harness": "openrouter",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "AA 14, 170M output tokens/task"
+    },
+    {
+      "id": "ORCH",
+      "kind": "orchestrator",
+      "name": "Antigravity Orchestrator"
+    },
+    {
+      "id": "SA-2",
+      "kind": "model",
+      "name": "GLM-5.3",
+      "harness": "sail-ai-degen",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "4.6s probe; no benchmark page read yet — unproven"
+    },
+    {
+      "id": "SA-3",
+      "kind": "model",
+      "name": "GLM-5.3 balanced",
+      "harness": "sail-ai-degen",
+      "grade": "C",
+      "effort": "",
+      "plan": "",
+      "status": "live",
+      "note": "Same weights, balanced effort tier, 16.2s on a one-word reply"
+    },
+    {
+      "id": "TASK:Final irreversible verification · Antigravity",
+      "kind": "task-class",
+      "name": "Final irreversible verification",
+      "harness": "Antigravity",
+      "required": "S+"
+    },
+    {
+      "id": "TASK:Long-horizon agentic coding (build) · Antigravity",
+      "kind": "task-class",
+      "name": "Long-horizon agentic coding (build)",
+      "harness": "Antigravity",
+      "required": "S"
+    },
+    {
+      "id": "TASK:Mechanical execution / babysitting · Antigravity",
+      "kind": "task-class",
+      "name": "Mechanical execution / babysitting",
+      "harness": "Antigravity",
+      "required": "B"
+    },
+    {
+      "id": "TASK:Mechanical execution / babysitting · Freebuff",
+      "kind": "task-class",
+      "name": "Mechanical execution / babysitting",
+      "harness": "Freebuff",
+      "required": "B"
+    },
+    {
+      "id": "TASK:Mechanical execution / babysitting · OpenCode",
+      "kind": "task-class",
+      "name": "Mechanical execution / babysitting",
+      "harness": "OpenCode",
+      "required": "B"
+    },
+    {
+      "id": "TASK:Multi-step review / audit (judgment) · Antigravity",
+      "kind": "task-class",
+      "name": "Multi-step review / audit (judgment)",
+      "harness": "Antigravity",
+      "required": "S"
+    },
+    {
+      "id": "TASK:Planning / strategy · Antigravity",
+      "kind": "task-class",
+      "name": "Planning / strategy",
+      "harness": "Antigravity",
+      "required": "S"
+    },
+    {
+      "id": "TASK:Research / extraction (no hard guarantees) · Antigravity",
+      "kind": "task-class",
+      "name": "Research / extraction (no hard guarantees)",
+      "harness": "Antigravity",
+      "required": "S"
+    },
+    {
+      "id": "TASK:Well-scoped code edits (tests decide) · Antigravity",
+      "kind": "task-class",
+      "name": "Well-scoped code edits (tests decide)",
+      "harness": "Antigravity",
+      "required": "A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "AG-10",
+      "to": "BUCKET:gemini",
+      "type": "shares-quota"
+    },
+    {
+      "from": "AG-2",
+      "to": "BUCKET:claude-gpt",
+      "type": "shares-quota"
+    },
+    {
+      "from": "AG-3",
+      "to": "BUCKET:claude-gpt",
+      "type": "shares-quota"
+    },
+    {
+      "from": "AG-5",
+      "to": "BUCKET:gemini",
+      "type": "shares-quota"
+    },
+    {
+      "from": "AG-6",
+      "to": "BUCKET:gemini",
+      "type": "shares-quota"
+    },
+    {
+      "from": "AG-7",
+      "to": "BUCKET:gemini",
+      "type": "shares-quota"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-10",
+      "type": "planner"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-2",
+      "type": "planner"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-3",
+      "type": "executor"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-5",
+      "type": "planner"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-6",
+      "type": "planner"
+    },
+    {
+      "from": "ORCH",
+      "to": "AG-7",
+      "type": "executor"
+    },
+    {
+      "from": "TASK:Final irreversible verification · Antigravity",
+      "to": "AG-2",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Final irreversible verification · Antigravity",
+      "to": "AG-5",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Final irreversible verification · Antigravity",
+      "to": "AG-7",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Long-horizon agentic coding (build) · Antigravity",
+      "to": "AG-5",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Long-horizon agentic coding (build) · Antigravity",
+      "to": "AG-7",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Mechanical execution / babysitting · Antigravity",
+      "to": "AG-3",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Mechanical execution / babysitting · Freebuff",
+      "to": "FB-4",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Mechanical execution / babysitting · OpenCode",
+      "to": "OC-2",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Mechanical execution / babysitting · OpenCode",
+      "to": "OC-3",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Mechanical execution / babysitting · OpenCode",
+      "to": "OC-5",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Multi-step review / audit (judgment) · Antigravity",
+      "to": "AG-2",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Multi-step review / audit (judgment) · Antigravity",
+      "to": "AG-6",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Planning / strategy · Antigravity",
+      "to": "AG-2",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Planning / strategy · Antigravity",
+      "to": "AG-6",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Research / extraction (no hard guarantees) · Antigravity",
+      "to": "AG-2",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Research / extraction (no hard guarantees) · Antigravity",
+      "to": "AG-5",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Well-scoped code edits (tests decide) · Antigravity",
+      "to": "AG-3",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Well-scoped code edits (tests decide) · Antigravity",
+      "to": "AG-5",
+      "type": "earned-by"
+    },
+    {
+      "from": "TASK:Well-scoped code edits (tests decide) · Antigravity",
+      "to": "AG-7",
+      "type": "earned-by"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Depth for the follow-on the operator requests after a loop run: "merge the revie
 
 ## Policy
 
-- **Merge only reviewed-and-clean PRs.** A PR that received a real CodeRabbit review ("No actionable comments" or a findings list) and is `MERGEABLE`/`CLEAN` may be merged. A PR whose only bot comment is a "Review limit reached" notice was never reviewed — leave it open.
+- **Merge only reviewed-and-clean PRs.** A PR that received the Step 6 local agent review (a `Review summary` comment naming findings or a clean pass) and is `MERGEABLE`/`CLEAN` may be merged. A PR whose Step 6 review never ran — leave it open.
 - Merge one at a time and re-run `npm run check` (the project gate) after each, because stacked loop branches each add a shared module and can interact.
 
 ## Decide who actually got a review
@@ -12,23 +12,15 @@ Depth for the follow-on the operator requests after a loop run: "merge the revie
 ```bash
 for n in <pr-numbers>; do
   gh pr view $n --json comments \
-    --jq '[.comments[]|select(.author.login=="coderabbitai")|{len:(.body|length),limited:(.body|test("Review limit reached|rate limited"))}]'
+    --jq '[.comments[]|select(.body|test("Review summary"))|{len:(.body|length)}]'
 done
 ```
 
-A long body (>~5 KB) is a real review; a short body whose `limited` flag is true is a rate-limit notice, not a review.
+A comment with a review summary body is the Step 6 evidence; no such comment means the PR was never reviewed.
 
-## Confirm a re-pinged review landed
+## Confirm the review covers the final head
 
-`@coderabbitai review` returns only a short "Action performed" ack; the review itself posts minutes later and `--json reviews` may stay empty. Poll both signals before calling it reviewed:
-
-```bash
-gh pr checks $n | grep -i coderabbit     # "Review completed"
-gh api repos/OWNER/REPO/issues/$n/comments \
-  --jq '.[]|select(.user.login=="coderabbitai[bot]")|{len:(.body|length)}'   # multi-KB body = real review
-```
-
-Zero inline review comments plus a "No actionable comments" body is a clean review — mergeable. Re-ping only after the head is final: CodeRabbit is incremental and skips commits it already reviewed, so a ping sent before a rebase covers stale commits.
+Run the Step 6 local agent review after the head is final. If a rebase moved the head, re-run the review so it covers the delivered commits before merging.
 
 ## Rebase a stacked sibling onto a just-merged PR
 
@@ -52,13 +44,13 @@ When the conflict is "each side added a different `import {…} from './<shared>
 
 ## Close out a run whose last PR was left open
 
-A PR skipped for a rate limit still blocks the run's cleanup: the working files stay until it is terminal. Sequence:
+A PR skipped for a missing review still blocks the run's cleanup: the working files stay until it is terminal. Sequence:
 
 1. `git fetch origin main`; rebase the branch onto it, resolving shared-file conflicts by keeping both shared-module imports and dropping both local helper copies.
 2. **Establish the clean baseline before trusting the branch's gate result.** Run the project gate (`npm run check`) on the current `origin/main` *first*. Failures that reproduce on clean `main` are pre-existing drift (e.g. a mirror that has not been re-synced since the canonical folder changed): note them, exclude them, and never fix them inside the loop iteration. Then re-run the gate on the rebased branch and confirm the only failures are the branch's own — a green branch plus known red drift is a truthful report; a green claim over standing red is not.
 3. **When the gate reddens only after your content change, follow the gate's own printed instruction.** In a mirrored content repo, copying in new content moves the content hash and the next gate stage fails "content hash is stale / folder vs site mismatch" even though the mirror now passes. That stage is the repo's declared follow-up (bump the version with the repo's version-bump script, `+1.0` for a skill/content change, then re-sync the site), not an error you introduced. Run the bump + re-sync, re-run the full gate, and commit the version/label/hash bumps with the content change — do not revert the fix to force a green.
 4. `git push --force-with-lease`; update that PR's `headSha` in `loop-delivery.json`.
-5. `@coderabbitai review` — only now, so it covers the final head — and wait for the review to land (see above).
+5. Run the Step 6 local agent review on the final head and post its summary comment (see above).
 6. Merge with `gh pr merge $n --squash --delete-branch`. Re-run the Step 8 gate (expect only the merged/rebased deltas), then delete `SHARED_TASK_NOTES.md` and `loop-delivery.json`.
 
 ## A push rejected as non-fast-forward after a local sync commit

@@ -8,7 +8,7 @@
 - **What Was Fixed:** [Issues or bugs resolved]
 
 ## 💬 What Happened in the PR Review:
-- **CodeRabbit & Checks:** [Completed with all suggestions resolved / Merged on green CI fallback]
+- **Review & Checks:** [Completed with all comments resolved / Merged on green CI]
 - **Fixes Applied from Review:** [1–2 bullet points on real improvements made during review, or "Merged cleanly with zero issues found"]
 
 ## 👁️ See It Live (Verification Walkthrough):

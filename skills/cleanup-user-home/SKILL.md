@@ -43,7 +43,7 @@ Deep-dive recipes (AppData measurement, per-tool footprint audit across harnesse
 
 ### 4. Verify Before Delete (Two Gates)
 Both must hold:
-1. **Not active:** last-write is old AND no fresh git activity AND no reference from live project. For duplicates: prove live copy exists (e.g. `Agents/Projects/AI Trading/crypto-spread` updated 20/09 beats `antigravity/crypto-spread` from 31/08).
+1. **Not active:** last-write is old AND no fresh git activity AND no reference from live project. For duplicates: prove live copy exists (e.g. `projects/ai-trading/crypto-spread` updated 20/09 beats `antigravity/crypto-spread` from 31/08).
 2. **Zero blast radius:** search for inbound references; if ambiguous, ask operator — never guess.
 3. **Git clone recovery handle:** before deleting a clone, run `git -C <dir> rev-parse HEAD` and `git status --porcelain`. A clean tree at a known upstream commit is fully restorable by re-cloning; only the dirty paths need a separate copy. Report the handle in the closeout.
 4. **Derived-cache source check:** never call a cache "regenerable" until you have proven the source it indexes still exists. Open the cache, read a source path out of it, and confirm that path with `search_files (target='files')` — an index whose sources were already deleted is the *last copy*, not a rebuild. If the source is gone, say so plainly and check whether a second store (a SQLite search index, an FTS DB) still holds the content before deleting anything.

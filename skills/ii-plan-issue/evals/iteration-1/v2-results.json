@@ -144,11 +144,11 @@
             "why": "v0 template is ~60 lines of boilerplate; delivery must be tight"
           },
           {
-            "id": "coderabbit-consultation-guidance",
+            "id": "issue-comment-mining",
             "type": "regex",
             "pass": true,
-            "detail": "matched /CodeRabbit/i",
-            "why": "skill must instruct agent to inspect and consult CodeRabbit plan if available"
+            "detail": "matched /Mine the issue and its comments/i",
+            "why": "skill must instruct agent to mine issue comments as non-binding input"
           }
         ]
       },

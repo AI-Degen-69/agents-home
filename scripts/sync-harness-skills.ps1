@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Re-point the harness skill roots at the canonical ~/.agents/skills folders.
@@ -89,7 +89,9 @@ if ($Name) {
 function Remove-Entry([string]$Path) {
     $item = Get-Item $Path -Force -ErrorAction SilentlyContinue
     if (-not $item) { return }
-    if ($item.LinkType -in @('Junction', 'SymbolicLink')) { cmd /c rmdir "$Path" | Out-Null }
+    if ($item.LinkType -in @('Junction', 'SymbolicLink')) {
+        try { $item.Delete() } catch { cmd /c rmdir "$Path" | Out-Null }
+    }
     else { Remove-Item $Path -Recurse -Force }
 }
 
@@ -124,7 +126,14 @@ foreach ($skill in $skills) {
     # ---- Gemini CLI / Antigravity: SymbolicLink, else copy ----------------
     if ($doGemini) {
         $gPath = Join-Path $geminiRoot $skill
-        if (Test-Linked $gPath 'SymbolicLink' $target) {
+        $pluginSkill = Join-Path $env:USERPROFILE ".gemini\config\plugins\*\skills\$skill"
+        if (Test-Path $pluginSkill) {
+            # Plugin provides this skill directly — unlinking from config\skills avoids duplicate skills in Antigravity
+            if (Test-Path $gPath) {
+                if (-not $Check) { Remove-Entry $gPath }
+            }
+            $report += [PSCustomObject]@{ Skill = $skill; Harness = 'gemini'; LinkType = 'Plugin'; State = 'ok (plugin)' }
+        } elseif (Test-Linked $gPath 'SymbolicLink' $target) {
             $report += [PSCustomObject]@{ Skill = $skill; Harness = 'gemini'; LinkType = 'SymbolicLink'; State = 'ok' }
         } else {
             $gItem = Get-Item $gPath -Force -ErrorAction SilentlyContinue

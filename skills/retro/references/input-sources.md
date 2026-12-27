@@ -7,7 +7,7 @@ Part of `retro` (Station VI-B). Full source of truth: `SKILL.md`.
 | Source | Command | What it provides |
 |---|---|---|
 | PR body | `gh pr view <n> --json body` | Summary of the change, verification steps, test output |
-| CodeRabbit review comments | `gh pr view <n> --comments` | Inline review feedback, findings, suggestions |
+| PR review comments | `gh pr view <n> --comments` | Inline review feedback, findings, suggestions |
 | Git diff (files only) | `git diff --name-only origin/<base>...HEAD` | Scope of changes, file types touched |
 | Git diff (content) | `git diff origin/<base>...HEAD` | Actual code changes, violations of patterns |
 | NOTICED ledger | `docs/backlog/i<id>-<slug>.md` | Previously spotted issues not fixed |
@@ -27,7 +27,7 @@ Part of `retro` (Station VI-B). Full source of truth: `SKILL.md`.
 
 ### Input Processing Rules
 
-1. **PR comments first.** The CodeRabbit review is the richest source of
+1. **PR comments first.** The PR review is the richest source of
    findings — reviewers catch what the agent missed.
 2. **Diff second.** Scan the actual code for violations of patterns that
    a tool could have caught.

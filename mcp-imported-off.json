@@ -1,0 +1,9 @@
+{
+  "servers": [
+    "shadcn",
+    "chrome-devtools",
+    "cua-driver",
+    "firecrawl",
+    "notebooklm"
+  ]
+}

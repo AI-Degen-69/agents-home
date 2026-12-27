@@ -20,12 +20,12 @@ in `SKILL.md` and never copies this file.
 - `security-reviewer`: [Finding] — [Fixed]
 *(Clean reviewers with no findings are omitted)*
 
-## 🤖 CodeRabbit Review Status:
-- **Status:** [Review running / Started / Awaiting queue / Rate-limited / Skipped + reason]
+## ✅ Review Coverage:
+- **Coverage:** [OCR + stack-matched reviewers + Spec axis — all findings fixed / unverified items: ...]
 - **Direct PR Link:** [#<n> - <title>](<url-pr>)
 
 ---
 
 ## ➡️ Next Step:
-- PR is open and undergoing review. Run **`/v-babysit-pr-and-merge`** to monitor feedback, resolve comments, and merge.
+- PR is open. Run **`/v-babysit-pr-and-merge`** to verify CI checks, resolve comments, and merge.
 ```

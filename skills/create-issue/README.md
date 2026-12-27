@@ -4,8 +4,7 @@
 
 Turn one raw operator idea into one researched, publishable GitHub issue
 with a `[TAG] short plain-English summary` title and only relevant existing
-labels — without a draft-approval pause. The PR title stays `@coderabbitai`
-until CodeRabbit writes the final title.
+labels — without a draft-approval pause.
 
 > Agent contract: [`SKILL.md`](./SKILL.md) (source of truth).
 > Tracker template + conventions: [`references/issue-tracker.md`](./references/issue-tracker.md).
@@ -16,8 +15,7 @@ until CodeRabbit writes the final title.
 - **Invoked from:** Station I (`i-pick-issue`) when the backlog has nothing
   worth picking, or directly by the operator (`/create-issue <idea>`).
 - **Hands off to:** `i-pick-issue` — the new issue re-enters Discovery.
-- **Primes:** Station II — posts the `@coderabbitai plan` request so a plan
-  is waiting in the issue comments by planning time.
+- **Primes:** Station II — leaves a researched, ready-for-agent issue for planning.
 
 ## When to use / when not
 
@@ -25,7 +23,7 @@ until CodeRabbit writes the final title.
 |---|---|
 | Brand-new idea, nothing to pick in the backlog | The work starts from an existing issue → `i-pick-issue` |
 | A vague "make X better" that needs shaping | A quick question or exploration → `using-agent-skills` |
-| Splitting one big idea into a family of issues | Work is already in flight (dirty tree / open PR) → `local-agent-orchestrator` first |
+| Splitting one big idea into a family of issues | Work is already in flight (dirty tree / open PR) → `dual-role-orchestrator` first |
 
 ## How it works (short)
 
@@ -33,8 +31,7 @@ until CodeRabbit writes the final title.
 2. Researches the repo first — every issue cites real paths with line numbers.
 3. Ambiguity goes to **Open questions** in the body — that is how unclear intent is resolved, not by a prerequisite label. Add `needs-answers` only when the issue has open questions and that label exists; never block publication for it.
 4. Publishes immediately with a tagged title and only relevant existing labels (`gh label list` first; no label at all when nothing fits).
-5. Posts the CodeRabbit plan prompt as its own comment (body only, skipped only for genuinely trivial work; no wait, no retry).
-6. Reports back per the output contract in `SKILL.md`.
+5. Reports back per the output contract in `SKILL.md`.
 
 ## Files in this folder
 
@@ -42,7 +39,6 @@ until CodeRabbit writes the final title.
 |---|---|
 | `SKILL.md` | Agent contract (workflow, quality bar, output contract). |
 | `references/issue-tracker.md` | Intake template + `gh` command conventions (single source of truth for the body). |
-| `references/coderabbit-plan-prompt.md` | The canonical `@coderabbitai plan` prompt (body only — never post the file as-is). |
 | `scripts/grade.js` | Deterministic grader (`audit` / `case`, zero dependencies). |
 | `evals/` | Eval set (`evals.json`), test plan (`intake.md`), snapshots + `iteration-1/` results. |
 
@@ -58,5 +54,5 @@ verification command.
 ```bash
 /create-issue Retry failed uploads three times before giving up
 # → researches deploy code, publishes issue #N with a tagged title and relevant labels,
-# posts the plan request, reports back with link + next step (/i-pick-issue)
+# reports back with link + next step (/i-pick-issue)
 ```

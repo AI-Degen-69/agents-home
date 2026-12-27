@@ -1,14 +1,14 @@
 ---
 name: quick-fix
-description: Quick-fix lane — the fast path for trivial work. Use when a task is a typo, a one-line correction, a broken link, a wrong constant, a stale comment, a missing doc line, or any change to at most 2 files that adds no behavior and needs no new tests. Verifies, commits, and pushes straight to the base branch — no branch, no PR, no reviewers, no CodeRabbit. Any failed checklist criterion sends the work back to the normal pipeline instead.
+description: Quick-fix lane — the fast path for trivial work. Use when a task is a typo, a one-line correction, a broken link, a wrong constant, a stale comment, a missing doc line, or any change to at most 2 files that adds no behavior and needs no new tests. Verifies, commits, and pushes straight to the base branch — no branch, no PR, no reviewers. Any failed checklist criterion sends the work back to the normal pipeline instead.
 ---
 
 # Quick Fix (`quick-fix`)
 
 The escape hatch from the 6-station pipeline, for work so small that a PR, a
-review round, and a CodeRabbit wait would cost more than the change itself.
+review round would cost more than the change itself.
 
-**Not a station.** Like `local-agent-orchestrator`, `create-issue`, and `present-pr`, this
+**Not a station.** Like `dual-role-orchestrator`, `create-issue`, and `present-pr`, this
 is an unnumbered system skill. It is a *lane*, not a step: it replaces
 Stations II–VI entirely, never part of them.
 
@@ -73,12 +73,12 @@ git fetch origin && git rev-list --left-right --count HEAD...origin/<base>
 
 Requirements, all required:
 
-- On the **base branch** (`main` / `master`) - the lane pushes there directly, so a wrong branch means a wrong target. On any other branch, stop, make no commit, and route to `local-agent-orchestrator`.
+- On the **base branch** (`main` / `master`) - the lane pushes there directly, so a wrong branch means a wrong target. On any other branch, stop, make no commit, and route to `dual-role-orchestrator`.
 - **Only the lane's own work in the tree.** Two cases are normal and both pass:
-  a **clean tree** (Station I, II, III diverts), and the **Station IV handoff** — the gated files already staged on the base branch by `git merge --squash`, which is exactly what that divert produces. Any *other* changed file, or unpushed commits belonging to different work, is foreign dirt → route to `local-agent-orchestrator`. Never absorb another stream's changes, and never stash them away to make the tree look clean.
-- **In sync** with `origin/<base>`. If behind, `git pull --ff-only` first. If that pull is refused because it would overwrite the staged handoff, stop and route to `local-agent-orchestrator` — never reset or stash away the lane's own work to force it through.
+  a **clean tree** (Station I, II, III diverts), and the **Station IV handoff** — the gated files already staged on the base branch by `git merge --squash`, which is exactly what that divert produces. Any *other* changed file, or unpushed commits belonging to different work, is foreign dirt → route to `dual-role-orchestrator`. Never absorb another stream's changes, and never stash them away to make the tree look clean.
+- **In sync** with `origin/<base>`. If behind, `git pull --ff-only` first. If that pull is refused because it would overwrite the staged handoff, stop and route to `dual-role-orchestrator` — never reset or stash away the lane's own work to force it through.
 
-**Branch protection may reject the direct push.** If `git push origin <base>` is refused, the quick lane does not fight the rules and does not open a PR as a silent substitute: report the rejection and route to `local-agent-orchestrator` to pick the proper path. A protected base branch is the operator's deliberate choice, not an obstacle to route around.
+**Branch protection may reject the direct push.** If `git push origin <base>` is refused, the quick lane does not fight the rules and does not open a PR as a silent substitute: report the rejection and route to `dual-role-orchestrator` to pick the proper path. A protected base branch is the operator's deliberate choice, not an obstacle to route around.
 
 ### 3. Implement (minimal by construction)
 
@@ -123,7 +123,7 @@ label has nothing left to signal. (`gh issue close` has no `--remove-label` flag
 `--comment`, `--duplicate-of`, and `--reason` — so the removal is a separate command, not a flag
 on the close.)
 
-No `@coderabbitai` comment, no `@coderabbitai summary`, no review trigger — the lane exists to skip the review wait entirely. CodeRabbit never sees this work.
+No PR comment, no review request — the lane exists to skip the review entirely.
 
 ### 7. Report and hand back
 
@@ -133,7 +133,7 @@ Report per `references/english-template.md`, then hand back to `i-pick-issue` fo
 
 1. **The gate is absolute.** Any failed box → escape route. No partial lane, no judgment call, no operator override. The `quick-fix` label is a screening hint from intake, never a pass — and neither is a diverting station's verdict for the boxes you did not re-check.
 2. **Base branch only.** The lane pushes to `main` / `master` directly. It never creates a branch and never opens a PR — that is the entire reason it exists.
-3. **No CodeRabbit, ever.** No review trigger, no summary request, no plan comment, no waiting.
+3. **No PR, no review.** No review request, no summary comment, no waiting.
 4. **Proved or honestly unverified.** Never report an unrun check as a pass, and never weaken a check to make the lane fit.
 5. **Two files, thirty lines.** When the fix outgrows the gate, the fix was not a quick fix. Stop and route out.
 6. **Push is autonomous.** Once the gate passes and verification is green, push without asking. The operator chose the lane by asking for the quick fix.

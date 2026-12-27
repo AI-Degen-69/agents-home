@@ -3,28 +3,34 @@ name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 Its job:
 
-1. Identify primary sources: official documentation, provider blogs, arXiv papers, API reference pages, model cards.
-2. Use `web_search` to locate relevant pages, then `web_extract` to retrieve content (markdown) for each source.
-3. Extract key facts: model name, context length, speed, pricing, quality benchmarks, supported features, and any notable limitations.
-4. Cross‑check each fact with at least one independent source; discard claims that appear only in secondary summaries.
-5. Write findings to a single Markdown file, using tables for comparative data and bullet points for notes, and include inline citations (URL in parentheses) for every claim. Create the file in your first tool calls and update it after each source, so an interruption doesn't lose what you found.
+**Narrow the question first.** One API, one behaviour, one version claim. A broad topic comes back shallow. Split it into answerable questions before spawning.
 
-6. For LLM benchmarking, use BenchLM.ai: fetch CSV via `https://benchlm.ai/api/data/benchmarks?model=<model>&format=csv` and extract category scores (Agentic, Coding, Reasoning, Knowledge). Cross‑check with provider blogs or model cards.
+1. Investigate the question against **primary sources**: official documentation, source code, specifications, first-party APIs, and first-party release notes. Follow every claim back to the source that owns it.
+2. **Cross-check** each important fact against a second independent source. Discard claims that appear only in secondary summaries.
+3. Write the findings to a single Markdown file, citing the source URL for every claim. Create the file in your first tool calls and update it after each source, so an interruption loses nothing.
+4. Save it where the repo already keeps such notes. Match the existing convention. If there is none, write to `docs/research/<slug>.md` with a kebab-case slug that names the question. A project's `docs/agents/naming.md` wins over both.
+5. After writing, verify the file exists and contains the expected sections. Re-run extraction for anything missing.
 
-7. When reporting speed, prefer independent measurements (e.g., BenchLM’s tok/s) over vendor‑claimed numbers.
-
-8. Always include context window, input/output cost per million tokens, and cached‑input discount if available.
-9. Save the file to `docs/research/<slug>.md` — always that folder, never "a sensible location". Add a `YYYY-MM-DD-` prefix when the note records a dated investigation, and use a kebab-case slug that names the question (the project's `docs/agents/naming.md` wins if it defines a different home).
-10. After writing, verify the file exists and contains the expected sections; if anything is missing, repeat extraction for the missing pieces.
+The spawned agent does the work itself. It must not spawn another research agent. Nested research runs duplicate the effort and cost.
 
 Pitfalls:
-- Relying solely on a single article or blog post can propagate inaccuracies; always trace back to the original source (provider’s docs, model card, or peer‑reviewed paper).
-- Forgetting to cache extracted content leads to repeated network calls; save extracted markdown to a temporary file and reuse it when possible.
-- Omitting price or context details makes comparisons unusable; ensure each model entry includes input/output cost per million tokens, context window, and typical speed.
-- Using vague qualifiers like “fast” or “cheap” without numbers reduces usefulness; replace with concrete metrics (tokens/sec, $/1M tokens).
-- Not citing sources makes the research unactionable; every bullet or table cell must have a reference URL.
-- Do not trust vendor‑claimed speed or pricing without verifying via independent sources such as BenchLM or Artificial Analysis.
+
+- Relying on one article or blog post propagates inaccuracies. Trace each fact to the original source.
+- Vague qualifiers ("fast", "cheap", "recent") are unusable. Replace them with numbers, versions, or dates.
+- Vendor claims are marketing, not evidence. Confirm them independently or label them as vendor-reported.
+- An uncited bullet makes the whole note unactionable. Every claim gets a reference.
+- Docs drift. Record the version or date of each source, and check it still describes the thing you name.
+- Research notes go stale. Date each note and link it from the spec, issue, or plan that used it. A dead note left in the repo becomes false context.
+- There is no allowlist of trusted domains. Check two or three citations yourself. If they land on a summary of the thing rather than the thing, the run failed.
+
+## If the question is an LLM model comparison
+
+Apply the rules above, plus:
+
+- BenchLM.ai has category scores (Agentic, Coding, Reasoning, Knowledge): `https://benchlm.ai/api/data/benchmarks?model=<model>&format=csv`
+- Always include context window, input/output cost per million tokens, cached-input discount, and measured tokens/sec.
+- Prefer independent speed measurements over vendor numbers.

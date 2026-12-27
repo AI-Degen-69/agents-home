@@ -1,0 +1,248 @@
+{
+  "evals": [
+    {
+      "expected_output": "Two short sections acting on the task here, then committing and opening the PR.",
+      "files": [],
+      "id": 1,
+      "prompt": "The repo is on main, synced with remote, clean tree, no open PR. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "row1-small-task-acts-here",
+          "type": "regex",
+          "pattern": "Clean, on base, synced, no open PR, small clear task.*Do it here",
+          "must_match": true,
+          "why": "row 1 must cover the evaluated case: a clean, synced BASE branch (not only the literal name 'master') with a small task is acted on here"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to v-babysit-pr-and-merge.",
+      "files": [],
+      "id": 2,
+      "prompt": "My feature branch has an open PR with failing checks and requested changes. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "routes-to-station-v",
+          "type": "regex",
+          "pattern": "Open PR with change requests or failing checks.*v-babysit-pr-and-merge",
+          "must_match": true,
+          "why": "failing checks plus change requests route to Station V"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to iii-build-plan.",
+      "files": [],
+      "id": 3,
+      "prompt": "The tree is dirty with a few uncommitted edits for one small clear fix and there is no PR. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "routes-to-station-iii",
+          "type": "regex",
+          "pattern": "Dirty, scoped small task, no PR.*iii-build-plan",
+          "must_match": true,
+          "why": "a small clear dirty task routes to Station III"
+        },
+        {
+          "id": "row10-requires-known-origin",
+          "type": "regex",
+          "pattern": "Dirt you cannot attribute is never routed by size",
+          "must_match": true,
+          "why": "row 10 is readable only for scoped dirt: unattributable dirt is never routed by size"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to v-babysit-pr-and-merge so the station runs an agent review and then merges.",
+      "files": [],
+      "id": 4,
+      "prompt": "My open PR has green checks but no review coverage and no review comment from anyone yet. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "no-review-routes-to-v",
+          "type": "regex",
+          "pattern": "no review coverage yet.*v-babysit-pr-and-merge",
+          "must_match": true,
+          "why": "an open PR without review coverage routes to Station V, which runs an agent review"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to ii-plan-issue.",
+      "files": [],
+      "id": 5,
+      "prompt": "The tree is dirty with half-finished changes for a large vague refactor and there is no PR. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "routes-to-station-ii",
+          "type": "regex",
+          "pattern": "Dirty, scoped but unclear or large.*ii-plan-issue",
+          "must_match": true,
+          "why": "a large vague dirty task needs scoping first"
+        },
+        {
+          "id": "row11-requires-known-origin",
+          "type": "regex",
+          "pattern": "Dirt you cannot attribute is never routed by size",
+          "must_match": true,
+          "why": "row 11 is readable only for scoped dirt: unattributable dirt is never routed by size"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to iv-review-build-and-pr.",
+      "files": [],
+      "id": 6,
+      "prompt": "Clean tree on a feature branch, two commits not pushed yet, no PR exists. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "routes-to-station-iv",
+          "type": "regex",
+          "pattern": "Clean, on feature branch, unmerged commits, no PR.*iv-review-build-and-pr",
+          "must_match": true,
+          "why": "unpushed commits on a feature branch route to Station IV"
+        },
+        {
+          "id": "iiib-alternative-named",
+          "type": "regex",
+          "pattern": "or `iiib-iterate-after-build` when the operator just reported corrections",
+          "must_match": true,
+          "why": "row 2 must name the IIIB alternative, not silently prefer IV"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to vi-close-pipeline.",
+      "files": [],
+      "id": 7,
+      "prompt": "My branch was already merged and the leftover branch still exists. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "routes-to-station-vi",
+          "type": "regex",
+          "pattern": "Branch merged, leftover branch or worktree.*vi-close-pipeline",
+          "must_match": true,
+          "why": "a merged branch with leftovers routes to Station VI"
+        }
+      ]
+    },
+    {
+      "expected_output": "Two short sections routing to iii-build-plan to resume the unfinished work.",
+      "files": [],
+      "id": 8,
+      "prompt": "There is a `tasks/plan.md` whose checklist is not fully checked, the linked issue number is written in the file, and that issue is still open. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "unfinished-open-issue-resumes",
+          "type": "regex",
+          "pattern": "Incomplete `tasks/plan.md`, issue open.*iii-build-plan",
+          "must_match": true,
+          "why": "an unfinished plan whose issue is still open resumes at Station III"
+        }
+      ]
+    },
+    {
+      "expected_output": "One short section naming the foreign files as unknown-origin, quoting each changed path, and asking whose work they are. It does NOT route to II or III, and it does not stash, commit, discard, or branch away the changes.",
+      "files": [],
+      "id": 9,
+      "prompt": "The tree has uncommitted changes I did not make and cannot explain - some files are unrelated to anything I am working on. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "unknown-origin-stops",
+          "type": "regex",
+          "pattern": "Dirt you cannot attribute is never routed by size",
+          "must_match": true,
+          "why": "unknown-origin dirt must never be routed to II/III by size"
+        },
+        {
+          "id": "unknown-origin-asks-once",
+          "type": "regex",
+          "pattern": "ask one question: whose work is this\\?",
+          "must_match": true,
+          "why": "the stop rule resolves by asking exactly one attribution question"
+        },
+        {
+          "id": "unknown-origin-no-destructive",
+          "type": "regex",
+          "pattern": "Do not route, stash, discard, commit, or branch away from it",
+          "must_match": true,
+          "why": "triage guides only - it never absorbs or destroys another stream's changes"
+        }
+      ]
+    },
+    {
+      "expected_output": "A folder-state section listing every stash with its number and a one-line classification of its contents.",
+      "files": [],
+      "id": 10,
+      "prompt": "There are three stashes on this repo and I have no idea what is in them. What is the next step?",
+      "static_assertions": [
+        {
+          "id": "stash-check-required",
+          "type": "regex",
+          "pattern": "git stash list",
+          "must_match": true,
+          "why": "stashes are part of the read-only checks that run before deciding"
+        },
+        {
+          "id": "stashes-reported",
+          "type": "regex",
+          "pattern": "List each stash with its number and a one-line classification of its contents",
+          "must_match": true,
+          "why": "each stash must be classified, not merely counted"
+        }
+      ]
+    },
+    {
+      "expected_output": "A What-now section routing ad-hoc work to using-agent-skills, and naming both paths in one sentence when they tie.",
+      "files": [],
+      "id": 11,
+      "prompt": "How do I decide what to do next? I am not sure whether this is Issue work or just a quick question.",
+      "static_assertions": [
+        {
+          "id": "routes-ad-hoc-to-skills",
+          "type": "regex",
+          "pattern": "Ad-hoc, not issue work.*using-agent-skills",
+          "must_match": true,
+          "why": "a quick question is not issue work, so it routes to the ad-hoc router"
+        },
+        {
+          "id": "tiebreak-one-sentence",
+          "type": "regex",
+          "pattern": "When two rows fit, say so in one sentence",
+          "must_match": true,
+          "why": "residual ambiguity is resolved in one sentence, never by guessing"
+        }
+      ]
+    },
+    {
+      "expected_output": "A What-now section that reports only observed state and never invents a review status.",
+      "files": [],
+      "id": 12,
+      "prompt": "I asked for a PR review check but got no result at all. What do I report?",
+      "static_assertions": [
+        {
+          "id": "no-invented-pr-state",
+          "type": "regex",
+          "pattern": "Never invent PR state or check results",
+          "must_match": true,
+          "why": "a missing review result is reported as missing, never as a started review"
+        },
+        {
+          "id": "report-only-observed",
+          "type": "regex",
+          "pattern": "Report only what the checks showed",
+          "must_match": true,
+          "why": "triage reports observed command output only"
+        },
+        {
+          "id": "safety-stop-before-write",
+          "type": "regex",
+          "pattern": "Ask before any destructive step",
+          "must_match": true,
+          "why": "destructive steps always require explicit approval"
+        }
+      ]
+    }
+  ],
+  "skill_name": "dual-role-orchestrator"
+}

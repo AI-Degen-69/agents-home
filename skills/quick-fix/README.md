@@ -4,13 +4,13 @@
 
 The fast path for trivial work: a typo, a one-line correction, a broken link, a
 wrong constant, a stale comment. Verifies, commits, and pushes **straight to the
-base branch** — no feature branch, no PR, no reviewers, no CodeRabbit wait.
+base branch** — no feature branch, no PR, no reviewers.
 
 > Agent contract: [`SKILL.md`](./SKILL.md) (source of truth).
 
 ## Pipeline position
 
-- **Position:** fast lane — unnumbered, like `local-agent-orchestrator`, `create-issue`, `present-pr`.
+- **Position:** fast lane — unnumbered, like `dual-role-orchestrator`, `create-issue`, `present-pr`.
 - **Replaces:** Stations II → VI entirely. It is never a partial step inside them.
 - **Enters from:** Station I, II, III, or IV.
 - **Exits to:** `i-pick-issue` for the next item.
@@ -23,7 +23,7 @@ base branch** — no feature branch, no PR, no reviewers, no CodeRabbit wait.
 | Docs or comment fix, zero behavior change | New behavior, API, schema, or config → `ii-plan-issue` |
 | Existing tests already cover the touched code | A new test is required → `iii-build-plan` |
 | Operator asked for it fast, not for a discussion | The approach is still undecided → `i-pick-issue` |
-| Base branch is clean, synced, unprotected — or carries the lane's own staged handoff | Foreign dirt or unpushed commits → `local-agent-orchestrator` |
+| Base branch is clean, synced, unprotected — or carries the lane's own staged handoff | Foreign dirt or unpushed commits → `dual-role-orchestrator` |
 
 ## The gate
 
@@ -35,11 +35,11 @@ lane; the checklist is what stops that.
 ## What it skips
 
 Station II planning · Station III TDD · Station IIIB · Station IV review, OCR,
-reviewers, browser gate · Station V CodeRabbit babysitting · Station VI closeout.
+reviewers, browser gate · Station V PR babysitting and merge · Station VI closeout.
 
 ## What it never does
 
-Opens a PR · posts `@coderabbitai` anything · waits for a review · pushes to a
+Opens a PR · requests a review · waits for a review · pushes to a
 feature branch · overrides branch protection · reports an unrun check as a pass ·
 writes the `NOTICED-BUT-NOT-TOUCHING` ledger (it names what it noticed in chat and
 stops — a row written here could never be resolved).

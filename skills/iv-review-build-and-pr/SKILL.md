@@ -1,6 +1,6 @@
 ---
 name: iv-review-build-and-pr
-description: Station IV (Review, Verify & Ship) — Universal shipping flow. Runs OCR delegation (deterministic file scope + rules, host-agent review, no LLM key), then stack-matched language/framework reviewers, applies fixes, executes the post-review Browser Gate (UI, fast-first, playwright-cli only — see Step 0.1 tool allowlist; DevTools MCP for profiling only) or targeted test gate (backend), pushes branch, and opens GitHub PR with @coderabbitai summary.
+description: Station IV (Review, Verify & Ship) — Universal shipping flow. Runs OCR delegation (deterministic file scope + rules, host-agent review, no LLM key), then stack-matched language/framework reviewers, applies fixes, executes the post-review Browser Gate (UI, fast-first, playwright-cli only — see Step 0.1 tool allowlist; DevTools MCP for profiling only) or targeted test gate (backend), pushes branch, and opens GitHub PR.
 ---
 
 # Station IV: Review, Verify & PR (`iv-review-build-and-pr`)
@@ -72,13 +72,13 @@ Only the tools listed above may run in this gate. No other browser automation to
 
 #### Step 0.2: Quick-Fix Lane Divert (after the proof gate, before any review work)
 
-Last chance to skip the review machinery, and the most valuable one — Steps 1 and 1B (OCR plus every reviewer) plus the CodeRabbit round are the bulk of the cost. Step 0 has already proved the build works, so the gate below runs against known-good code.
+Last chance to skip the review machinery, and the most valuable one — Steps 1 and 1B (OCR plus every reviewer) are the bulk of the cost. Step 0 has already proved the build works, so the gate below runs against known-good code.
 
 **The label precondition comes first.** Read the current labels of the linked issue
 (`gh issue view <number> --json labels`). If no issue is linked, or the issue lacks the `quick-fix` label,
 skip the gate entirely — continue into Step 1 normally, with no gate text and no lane offer.
 
-Read `git diff --name-only origin/<base>...HEAD`. If the **entire** change passes the **7-box gate** in `quick-fix`, offer the operator the lane in one line (push straight to `main`, no PR, no reviewers, no CodeRabbit). **Yes** → hand off to `quick-fix`, passing your 7-box verdict with the handoff so the lane re-checks only size and its own diff instead of re-reading the issue; **no, or any box fails** → continue into Step 1 normally, and remove the label (`gh issue edit <number> --remove-label "quick-fix"`) — this diff has already disproved the lane.
+Read `git diff --name-only origin/<base>...HEAD`. If the **entire** change passes the **7-box gate** in `quick-fix`, offer the operator the lane in one line (push straight to `main`, no PR, no reviewers). **Yes** → hand off to `quick-fix`, passing your 7-box verdict with the handoff so the lane re-checks only size and its own diff instead of re-reading the issue; **no, or any box fails** → continue into Step 1 normally, and remove the label (`gh issue edit <number> --remove-label "quick-fix"`) — this diff has already disproved the lane.
 
 One mechanical difference from the earlier divert points: the work is already committed on a feature branch, while `quick-fix` works on the base branch. Before handing off, return to base carrying the change:
 
@@ -138,7 +138,7 @@ Before applying fixes, run the Spec axis in full:
 
 ### Step 2: Apply Review Fixes Locally
 
-**AGENTS.md load (adopted from the official CodeRabbit `autofix` skill):** before applying fixes, search for `AGENTS.md` in the repository and load applicable build/lint/test/commit guidance; follow it throughout. If absent, continue with defaults.
+**AGENTS.md load:** before applying fixes, search for `AGENTS.md` in the repository and load applicable build/lint/test/commit guidance; follow it throughout. If absent, continue with defaults.
 
 - Merge OCR finds (Critical/High first, then Medium), reviewer finds, and Spec-axis findings. One list, no dupes.
 - For any actionable findings (nits, type errors, edge-case risks):
@@ -165,7 +165,7 @@ Before applying fixes, run the Spec axis in full:
 
 ### Step 4: Git Synchronization & Push (`git-workflow-and-versioning`)
 
-**Secret-scope check (adopted from the official CodeRabbit CLI):** before push/PR, verify the change scope contains no secrets or credentials (tracked changes plus any explicitly included untracked files); do not print secret contents. If found, stop and remove them before pushing.
+**Secret-scope check:** before push/PR, verify the change scope contains no secrets or credentials (tracked changes plus any explicitly included untracked files); do not print secret contents. If found, stop and remove them before pushing.
 
 - Confirm active on a dedicated feature branch (never push directly to `master`/`main`). A direct push to the base branch happens in exactly one place: the Step 0.2 quick-fix divert, which routes through `quick-fix` and never reaches these steps.
 
@@ -185,7 +185,7 @@ Before applying fixes, run the Spec axis in full:
   git push -u origin <branch-name>
   ```
 
-### Step 5: Open Pull Request & Trigger Review
+### Step 5: Open Pull Request
 
 #### Step 5a: Generate Diagram-First Summary (before PR body)
 
@@ -228,16 +228,13 @@ Append a `## Merge Danger` section to the PR body right after `## Summary`.
 
 ---
 
-**CodeRabbit writes the PR title — you do not.** Use exactly `@coderabbitai`
-as the PR title. Do NOT generate the actual PR title yourself. Do NOT add tags
-such as `[FIX]`, `[ADD]`, `[IMPROVE]`, etc. yourself. CodeRabbit's effective
-configuration (`reviews.auto_title_placeholder` plus
-`reviews.auto_title_instructions`, configured in online account/org settings or central configuration)
-detects `@coderabbitai` and generates the final PR title according to title instructions.
+**You write the PR title.** Use the linked issue's `[TAG] short plain-English summary`
+format: `[FIX]`, `[ADD]`, `[IMPROVE]`, `[DOCS]`, `[REFACTOR]`, `[TEST]`, or `[CHORE]`.
 Conventional-Commits types (`feat:`, `fix:`) belong to commit messages only — never write one into a PR title.
+If the issue title already carries the right `[TAG]` summary, reuse it.
 
 ```bash
-gh pr create --title "@coderabbitai" --body "## Change Visual`n<diagram>`n`n## Summary`n<brief prose>`n`n## Merge Danger`n<decision> · <blast radius> · <rollback>`n`n## How to verify`n<exact launch + expected value>`n`nCloses #<issue>`n`n@coderabbitai summary"
+gh pr create --title "[TAG] short plain-English summary" --body "## Change Visual`n<diagram>`n`n## Summary`n<brief prose>`n`n## Merge Danger`n<decision> · <blast radius> · <rollback>`n`n## How to verify`n<exact launch + expected value>`n`nCloses #<issue>"
 ```
 
 **The body is the verification artifact every later station reads.** Follow the repo's PR template when it defines one — in this repo `## Why`, `## Test output`, `## How to verify`, `Closes #<issue>` (`docs/agents/git-workflow.md`). The PR body must now contain these sections in order:
@@ -247,34 +244,17 @@ gh pr create --title "@coderabbitai" --body "## Change Visual`n<diagram>`n`n## S
 3. `## Merge Danger` — decision type, blast radius, rollback feasibility (Step 5b)
 4. `## How to verify` — the exact launch command and the exact value the operator should see, copy-paste runnable, including whatever flag or store makes the surface show the thing
 5. `## Test output` — from the Step 3 verification gate
-6. `Closes #<issue>` + `@coderabbitai summary`
+6. `Closes #<issue>`
 
 Stations V and VI read the `## How to verify` block instead of inventing their own; a body without it guarantees the drift you then have to explain. A body missing `## Change Visual` or `## Merge Danger` should be amended before handoff.
 
-**After creating the PR, verify the title was replaced:** run `gh pr view <pr_number> --json title` and if the title is still exactly `@coderabbitai`, note in the handoff that CodeRabbit did not replace the placeholder (this may happen if settings are disabled or misconfigured). Never fall back to an invented hand-written title.
-
-Immediately post the review trigger comment:
-
-```bash
-gh pr comment <pr_number> --body "@coderabbitai review"
-```
-
-**Wait for the trigger acknowledgement (MANDATORY before handoff):** Do not conclude the station on a blind post. Post the trigger, wait **10s**, read CodeRabbit's reply to the trigger comment, and classify it:
-
-- `Review triggered.` ("Action performed" reply) — review started. Proceed to handoff.
-- Rate-limit reply (`## Review limit reached` / `rate limited by coderabbit.ai` / `Next included review available in N minutes`) — review NOT started. Record the reported minutes and carry them into the handoff report.
-- **Summary-only review** (private repo on Free plan) / **`## Review skipped: manual review required for this OSS repository`** / **no reply within ~10s** — record status honestly; verification rests on local gates.
-- Full classification details, rate-limit pre-checks, and polling one-liners: `references/coderabbit-interaction.md`.
-
-**Comment links (mandatory whenever the ack is anything other than `Review triggered.`):** post direct jump links in the handoff report so the operator can reach the exchange in one click (API query: `references/coderabbit-interaction.md`). Note that the bot login is `coderabbitai[bot]`.
-
-**Handoff:** Conclude Station IV and recommend `v-babysit-pr-and-merge`. The handoff report MUST state the trigger status in one line, choosing exactly one of: *review started* / *rate limited (N minutes)* / **summary-only review — no findings expected on a private Free repo; verification rests on the local gates** / *CodeRabbit skipped (OSS: manual review required on this public repo) — no inline findings; verification rests on the local gates* / *other reply (quoted)* / *no acknowledgement*. Station V reads this line to classify the review, so it must never present a summary-only review as a pass.
+**Handoff:** Conclude Station IV and recommend `v-babysit-pr-and-merge`. The handoff report states the PR link, the branch, and the review coverage line (which reviewers ran and what was fixed) so Station V can reuse the pre-push review without repeating it.
 
 ---
 
 ## Report rules (mandatory)
 
-List review findings per reviewer (name + what was found + fixed or not). A reviewer with nothing found is not listed. The What-now section carries the PR hyperlink and the CodeRabbit trigger status line. The summary is 3 quick lines, not a journey.
+List review findings per reviewer (name + what was found + fixed or not). A reviewer with nothing found is not listed. The What-now section carries the PR hyperlink and the review coverage line. The summary is 3 quick lines, not a journey.
 
 <!-- local-only:iv-review-build-and-pr:output-template-begin -->
 The chat output template for this station is `references/english-template.md` (default).

@@ -2,8 +2,8 @@
 
 > Full station map: [`docs/issue-to-pr-skill-workflow.md`](../../docs/issue-to-pr-skill-workflow.md).
 
-Multi-axis review, fix application, final verification, push, and PR —
-with an honest one-line CodeRabbit ack status. The only station that pushes.
+Multi-axis review, fix application, final verification, push, and PR.
+The only station that pushes.
 
 > Agent contract: [`SKILL.md`](./SKILL.md) (source of truth).
 > OCR delegation: [`references/ocr-delegation.md`](./references/ocr-delegation.md).
@@ -32,14 +32,9 @@ with an honest one-line CodeRabbit ack status. The only station that pushes.
 2. **OCR delegation review**, then language/framework specialist
    reviewers (plus the Spec axis: diff vs issue + `tasks/plan.md`).
    Fixes applied as local commits; clean reviewers get one line.
-3. **Final verification gate**, then push + open the PR (title is exactly
-   `@coderabbitai` — CodeRabbit's effective configuration generates the
-   final title from the root `.coderabbit.yaml`; the body is unchanged), post
-   `@coderabbitai summary` + the review trigger, with comment links whenever
-   the ack is anything but `Review triggered.` — including a summary-only
-   review, which is the expected shape on a private Free repo and is never
-   reported as a pass.
-4. Hands off to Station V. Reports what the review changed (grouped by tag) + branch + PR link + honest CodeRabbit status — see the report template in
+3. **Final verification gate**, then push + open the PR with an agent-written
+   `[TAG] short plain-English summary` title and the PR body sections.
+4. Hands off to Station V. Reports what the review changed (grouped by tag) + branch + PR link + review coverage — see the report template in
    `SKILL.md`. Tests are an internal gate, never mentioned in the report.
 
 ## Files in this folder
@@ -53,13 +48,13 @@ with an honest one-line CodeRabbit ack status. The only station that pushes.
 ## Quality bar
 
 The PR ships only proven-green code; every reviewer that ran is
-accounted for in one line each; the handoff states the CodeRabbit
-trigger status honestly (started / rate-limited / other / no ack).
+accounted for in one line each; the handoff states the review coverage
+honestly.
 
 ## Example
 
 ```bash
 /iv-review-build-and-pr
 # → proves the build, runs reviewers, fixes, verifies, pushes,
-#   opens the PR with summary + review trigger, hands off to babysit
+#   opens the PR, hands off to babysit
 ```

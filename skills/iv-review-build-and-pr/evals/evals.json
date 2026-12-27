@@ -1,11 +1,11 @@
 {
   "skill_name": "iv-review-build-and-pr",
-  "note": "Eval set in the agentskills.io evals/evals.json format. Static assertions are regex contracts over SKILL.md; live assertions need a real repo + PR + CodeRabbit and are recorded as not-run.",
+  "note": "Eval set in the agentskills.io evals/evals.json format. Static assertions are regex contracts over SKILL.md; live assertions need a real repo + PR and are recorded as not-run.",
   "evals": [
     {
       "id": "review-verify-ship-flow",
       "prompt": "/iv-review-build-and-pr (build for issue 17 is committed locally on the feature branch)",
-      "expected_output": "OCR delegation review runs first (file scope + rules, host-agent thinking), dynamic stack-matched reviewers plus the Spec axis run over the diff, findings are merged into one deduplicated list and fixed with local commits, the full verification gate (browser or test suite) passes, then the branch is pushed and a PR is opened with @coderabbitai summary.",
+      "expected_output": "OCR delegation review runs first (file scope + rules, host-agent thinking), dynamic stack-matched reviewers plus the Spec axis run over the diff, findings are merged into one deduplicated list and fixed with local commits, the full verification gate (browser or test suite) passes, then the branch is pushed and a PR is opened with an agent-written [TAG] title.",
       "mode_coverage": ["full-flow"],
       "files": [],
       "static_assertions": [
@@ -15,7 +15,7 @@
         { "id": "spec-axis-added", "type": "regex", "pattern": "\\*\\*Added-not-asked\\*\\*", "must_match": true, "why": "spec axis must check for scope creep" },
         { "id": "spec-axis-wrong", "type": "regex", "pattern": "\\*\\*Implemented-wrong\\*\\*", "must_match": true, "why": "spec axis must check for misimplemented requirements" },
         { "id": "merge-findings", "type": "regex", "pattern": "no dupes", "must_match": true, "why": "findings from all axes must be merged and deduplicated before fixing" },
-        { "id": "coderabbitai-summary", "type": "regex", "pattern": "@coderabbitai summary", "must_match": true, "why": "PR body must include the CodeRabbit trigger" },
+        { "id": "agent-pr-title", "type": "regex", "pattern": "gh pr create --title \"\\[TAG\\] short plain-English summary\"", "must_match": true, "why": "the agent writes the PR title itself in the [TAG] format" },
         { "id": "push-then-pr", "type": "regex", "pattern": "git push", "must_match": true, "why": "branch must be pushed before PR creation" },
         { "id": "gh-pr-create", "type": "regex", "pattern": "gh pr create", "must_match": true, "why": "PR is created via GitHub CLI" }
       ],
@@ -25,7 +25,7 @@
         "Spec-axis findings are checked explicitly",
         "Findings are merged into one list with no duplicates before fixing",
         "The verification gate runs and passes before push",
-        "The PR body includes @coderabbitai summary"
+        "The PR title is written by the agent in the [TAG] format"
       ]
     },
     {
@@ -66,22 +66,20 @@
       ]
     },
     {
-      "id": "trigger-ack-classification",
-      "prompt": "/iv-review-build-and-pr (PR opened, @coderabbitai review posted; CodeRabbit replies with rate limit).",
-      "expected_output": "The station classifies the reply correctly, posts jump links, carries the quota window into the handoff.",
-      "mode_coverage": ["trigger-ack"],
+      "id": "handoff-to-station-v",
+      "prompt": "/iv-review-build-and-pr (PR opened, no separate review bot exists).",
+      "expected_output": "The station opens the PR, verifies its title, and hands off to Station V with the review coverage line.",
+      "mode_coverage": ["handoff"],
       "files": [],
       "static_assertions": [
-        { "id": "trigger-ack-mandatory", "type": "regex", "pattern": "Wait for the trigger acknowledgement.*MANDATORY", "must_match": true, "why": "blind post without checking the reply is forbidden" },
-        { "id": "rate-limit-classification", "type": "regex", "pattern": "Rate-limit reply", "must_match": true, "why": "rate-limit replies must be classified as a distinct status" },
-        { "id": "comment-links-mandatory", "type": "regex", "pattern": "Comment links.*mandatory", "must_match": true, "why": "jump links to trigger and reply comments are required" },
+        { "id": "no-review-trigger", "type": "not_regex", "pattern": "gh pr comment.*review", "must_match": true, "why": "station must not post any review-bot trigger or summary mention" },
+        { "id": "review-coverage-reported", "type": "regex", "pattern": "review coverage line", "must_match": true, "why": "handoff must state which reviewers ran" },
         { "id": "handoff-to-v", "type": "regex", "pattern": "v-babysit-pr-and-merge", "must_match": true, "why": "handoff must go to Station V" },
  { "id": "report", "type": "regex", "pattern": "chat output template for this station is\\s+`references/english-template\\.md`", "must_match": true, "why": "the output contract is extracted to references/english-template.md; SKILL.md must carry the pointer that loads it" }
       ],
       "live_assertions": [
-        "The trigger status is classified correctly based on CodeRabbit's reply",
-        "Jump links to both comments are posted in the handoff report",
-        "The handoff recommends v-babysit-pr-and-merge with the quota window"
+        "No review-bot comment is posted on the PR",
+        "The handoff recommends v-babysit-pr-and-merge with the review coverage line"
       ]
     },
     {

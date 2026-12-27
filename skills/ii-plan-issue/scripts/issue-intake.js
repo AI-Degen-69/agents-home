@@ -224,10 +224,6 @@ function fetchIssueData(targetDir, issueNumber) {
       const data = JSON.parse(viewRes.out);
       const labels = (data.labels || []).map((l) => l.name);
       const isQuickFix = labels.includes('quick-fix');
-      const hasCodeRabbitPlan = (data.comments || []).some((c) =>
-        (c.author && c.author.login === 'coderabbitai') || /coderabbitai/i.test(c.body || '')
-      );
-
       return {
         ok: true,
         mode: 'specific-issue',
@@ -237,7 +233,6 @@ function fetchIssueData(targetDir, issueNumber) {
           state: data.state,
           labels,
           isQuickFix,
-          hasCodeRabbitPlan,
           assignees: (data.assignees || []).map((a) => a.login),
           bodyLength: (data.body || '').length,
           commentsCount: (data.comments || []).length,
@@ -328,9 +323,9 @@ Options:
   };
 
   if (!git.isClean) {
-    report.routingAdvice = 'Tree is dirty — route to local-agent-orchestrator before branching or claiming';
+    report.routingAdvice = 'Tree is dirty — route to dual-role-orchestrator before branching or claiming';
   } else if (!git.isBaseBranch) {
-    report.routingAdvice = `Currently on feature branch "${git.currentBranch}" — route to local-agent-orchestrator or switch to ${git.baseBranch}`;
+    report.routingAdvice = `Currently on feature branch "${git.currentBranch}" — route to dual-role-orchestrator or switch to ${git.baseBranch}`;
   } else if (plans.hasStalePlan) {
     report.routingAdvice = 'Stale plan files detected from a previous issue — replace tasks/plan.md and CONSTRAINTS.md fresh';
   } else {
@@ -351,7 +346,6 @@ Options:
   if (issueResult.ok && issueResult.issue) {
     const iss = issueResult.issue;
     console.log(`Issue:       #${iss.number} — "${iss.title}" [${iss.labels.join(', ') || 'no labels'}]`);
-    console.log(`CodeRabbit:  ${iss.hasCodeRabbitPlan ? '💡 Plan comment detected' : 'None'}`);
     console.log(`Quick-Fix:   ${iss.isQuickFix ? '⚡ Candidate for Step 0C quick-fix lane' : 'No'}`);
   } else if (issueResult.ok && issueResult.recommended) {
     console.log(`Discovery:   Recommended issue #${issueResult.recommended.number}: "${issueResult.recommended.title}" (${issueResult.openCount} open total)`);

@@ -1,6 +1,6 @@
 ---
 name: self-improve-loop
-description: Runs an autonomous codebase improvement loop across any repository. Dynamically inspects the project architecture, ranks improvement candidates, and gates each one through an internal self-deliberation step (adapted from the upstream grilling skill) before implementing with TDD, pushing a PR, and handling CodeRabbit reviews. Ends with a delivery gate that re-reads every created PR from the remote. Use when the user asks to "self improve" a codebase, run the improvement loop, or autonomously improve/refactor a repository.
+description: Runs an autonomous codebase improvement loop across any repository. Dynamically inspects the project architecture, ranks improvement candidates, and gates each one through an internal self-deliberation step (adapted from the upstream grilling skill) before implementing with TDD, pushing a PR, and running a local agent review. Ends with a delivery gate that re-reads every created PR from the remote. Use when the user asks to "self improve" a codebase, run the improvement loop, or autonomously improve/refactor a repository.
 ---
 
 # Autonomous Codebase Improvement Loop
@@ -8,7 +8,7 @@ description: Runs an autonomous codebase improvement loop across any repository.
 A continuous improvement cycle executing across the current repository, gated on Step 8.
 
 ```
-1. Explore → 2. Rank Candidates → 2.5. Internal Grilling Gate → 3. Branch & Plan → 4. TDD & Verify → 5. Push PR → 6. CodeRabbit Review & Fix → 7. Bridge → 8. Verify Delivery
+1. Explore → 2. Rank Candidates → 2.5. Internal Grilling Gate → 2.6. Candidate Report → 3. Branch & Plan → 4. TDD & Verify → 5. Push PR → 6. Agent Review & Fix → 7. Bridge → 8. Verify Delivery
 ```
 
 ---
@@ -70,6 +70,18 @@ This gate replaces the upstream interactive grilling loop; it produces the same 
 ### Step 2.5 rule that also governs every destructive closeout: never act on an ambiguous assent
 When a decision is destructive (deleting the loop's working files, closing a PR, merging, force-pushing), a bare "k" / "ok" / "sure" from the operator is not confirmation of a specific option — it is an ambiguous assent that maps to several choices with different consequences. Ask one short clarifying question with the concrete options, and proceed only on an explicit pick. A wrong guess here is irreversible (deleting `self-improve/loop-delivery.json` while a PR is still open destroys the handle for finishing it). The mirror of this is the confidence rule above: when the human is the ambiguous party, stop and ask, exactly as you would when the evidence is too weak to answer.
 
+### Step 2.6: Render the Candidate Report (HTML)
+
+After ranking, write the candidates to `self-improve/report.html`. The `self-improve/` folder is already ignored, so the report stays out of commits.
+
+- Self-contained HTML. Tailwind via CDN. Mermaid via CDN only when a dependency or call graph needs it.
+- One card per candidate: files, problem, solution, wins, strength badge, and a before/after diagram.
+- End with a top recommendation.
+- Open it for the operator (`start <path>` on Windows, `open` on macOS, `xdg-open` on Linux) and give the absolute path.
+- Reuse the scaffold and diagram patterns in `~/.agents/skills/improve-codebase-architecture/HTML-REPORT.md`.
+
+Skip the report when the loop runs non-interactively (CI, no operator watching) or the operator asks for text only.
+
 ### Step 3: Pick Candidate, Create Branch & Plan Review
 - Select the highest-priority unaddressed candidate.
 - Create git branch: `improve/loop-iter-<N>-<topic>` (or `optimize/`, `fix/`, `refactor/`).
@@ -96,7 +108,7 @@ When a decision is destructive (deleting the loop's working files, closing a PR,
 - Tag checkpoint: `loop-iter-<N>-<timestamp>`.
 - Push the branch, then the checkpoint tag alone: `git push -u origin <branchName>`, then `git push origin loop-iter-<N>-<timestamp>`. Do not use `--tags` — it would push every local tag.
 - Open PR via `gh pr create`:
-  - Title: `[IMPROVE] <scope>: <summary>` — the conventional commit subject, so the PR is identifiable in a list. **Never put a bot mention in the title.** This step used to prescribe exactly that title, and two live PRs ended up carrying it; a clobbered title destroys the PR's identity in a list view and leaves no error. To request a review, comment `@coderabbitai review` on the PR instead.
+  - Title: `[IMPROVE] <scope>: <summary>` — the conventional commit subject, so the PR is identifiable in a list. Never put a placeholder or bot mention in the title: a clobbered title destroys the PR's identity in a list view and leaves no error.
   - Body: Include loop iteration, area, branch, a summary of why, real test output, and verification steps.
 - **Record intent for the Step 8 gate.** Append an entry to `self-improve/loop-delivery.json` (create the folder and the file; keep the whole `self-improve/` folder out of commits, same as `self-improve/SHARED_TASK_NOTES.md`) recording exactly what you just created:
   ```json
@@ -107,26 +119,22 @@ When a decision is destructive (deleting the loop's working files, closing a PR,
   `headSha` is `git rev-parse HEAD` after the final push of this iteration — re-take it after Step 6 pushes review fixes, since that moves the head. Append one entry per iteration; never edit an earlier entry to match reality.
 
 ### Step 6: Code Review & Targeted Fixes
-- **Wait for Review (bounded):** CodeRabbit takes a few minutes. Wait 3 minutes, then poll `gh pr view --json comments,reviews` every 60 seconds, capped at 10 minutes of total wait. If no review has arrived by the cap, note it in `self-improve/SHARED_TASK_NOTES.md`, skip the remaining review-response steps below (including the `@coderabbitai resolve` comment), and continue to Step 7 — never wait indefinitely.
-- **Recognize a rate-limit, not a review.** The free OSS plan allows roughly one review per hour, so a loop that opens several PRs in one sitting gets later PRs answered with a "Review limit reached / next review in ~N minutes" notice instead of a real review. That notice is NOT a review — do not treat its presence as reviewed, and do not wait out the ~hour. Distinguish the two by grepping the bot comment for "Review limit reached" / "rate limited" versus an actual findings body ("No actionable comments" or a list of findings). Mark the PR *unverified* in `self-improve/SHARED_TASK_NOTES.md` and continue.
-- **Re-ping only after the head is final.** CodeRabbit is an incremental reviewer and will not re-review commits it already saw, so a `@coderabbitai review` posted before a rebase or a fix lands on stale commits. Finish the head first (rebase onto `main`, resolve conflicts, push), then ping — the review must cover the delivered head.
-- **Detect that the review actually landed; the ack is not the review.** The bot's reply to `@coderabbitai review` is a ~400-byte "Action performed / Review finished" acknowledgement; the findings arrive later as a separate bot comment with a multi-KB body or as inline review comments, and `gh pr view --json reviews` can stay empty throughout. Poll `gh pr checks <n>` for the CodeRabbit check to reach "Review completed" and the issue-comments timeline (`gh api repos/OWNER/REPO/issues/<n>/comments`, filtering `coderabbitai[bot]`) for a body of ~5 KB or more. Zero inline comments plus a body containing "No actionable comments" is a clean review — mergeable.
-- Inspect automated CodeRabbit review.
+- **Run a local agent review** of the PR diff with the `code-review-and-quality` skill (or the `code-reviewer` subagent with clean context) after the head is final. No review bot exists, so there is no wait, no trigger comment, and no quota.
+- **Inspect the review findings** across correctness, edge cases, performance, security, and test coverage.
 - **Severity Action Matrix**:
   - **Critical / High / Major**: Always fix immediately.
   - **Valid / High-value suggestions**: Fix and batch.
   - **Minor / Low / Nitpicks**: Leave out and skip.
 - Batch all accepted fixes into **one commit** and push once.
-- Post summary comment explaining what was resolved.
-- Post separate `@coderabbitai resolve` comment.
-- Leave PR as is.
+- Post a `Review summary` PR comment naming the findings or the clean pass and explaining what was resolved.
+- Leave the PR as is for Step 7.
 
 ### Step 7: Bridge & Move to Next Candidate (Loop)
 - **Delivery Gate (mandatory, blocks the loop):** run Step 8 before *any* further iteration and before reporting the run as finished. A created PR is a claim, not a fact, until the remote confirms it.
 - Record completed iteration in `self-improve/SHARED_TASK_NOTES.md`.
 - **Cleanup & Reset (guarded):** Before cleanup, run `git status --porcelain`. Anything it shows that the loop did not create is user work: stop and report it — no `git stash`, no `git clean -fd` over user files. Remove only the loop's throwaway artifacts (branch, checkpoint tag, any PR local state) — do **not** delete `self-improve/SHARED_TASK_NOTES.md` or `self-improve/loop-delivery.json` here; those persist until the run is fully finished (see **Run-End Cleanup** below). Then check out the repository's default branch (resolve it via `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`; fallback: `git symbolic-ref refs/remotes/origin/HEAD`) and `git pull`.
 - **Iteration Cap:** Read the cap at loop start from the `MAX_ITERATIONS` environment variable (default: 3), and count this run's completed iterations from the log in `self-improve/SHARED_TASK_NOTES.md` — a new invocation starts a fresh count. When the cap is reached, run the Step 8 gate one final time, then terminate the loop to protect API budget. Otherwise, immediately repeat from **Step 1**.
-- **Run-End Cleanup (terminal only, never mid-loop):** once the loop is finished — Step 8 gate passed AND (cap reached OR no viable candidate remains) — delete the two working files the loop owns: `self-improve/SHARED_TASK_NOTES.md` and `self-improve/loop-delivery.json`. Both live in `self-improve/` at the repository root, which is `.gitignore`d, so nothing in history depends on them.
+- **Run-End Cleanup (terminal only, never mid-loop):** once the loop is finished — Step 8 gate passed AND (cap reached OR no viable candidate remains) — delete the working files the loop owns: `self-improve/SHARED_TASK_NOTES.md`, `self-improve/loop-delivery.json`, and `self-improve/report.html`. They live in `self-improve/` at the repository root, which is `.gitignore`d, so nothing in history depends on them.
   - **Confirm the run is terminal before deleting.** Read the iteration log in `self-improve/SHARED_TASK_NOTES.md` and the manifest: if any iteration is still open, unmerged, or never reviewed, the run is mid-flight — close it out first (rebase, review, merge — see `references/merging-stacked-prs.md`), then delete. Working files left after a session mean either a finished run that never cleaned up or a run still in progress; the notes say which.
   - **Delete only after delivery is verified terminal.** Normally that is the final gate exiting 0. A gate that exits non-zero solely on the expected deltas — `state` FAIL on a merged PR, a `headSha` moved by a documented rebase (see Step 8) — still counts as delivered once every PR is MERGED and CI is green. Any other FAIL means the manifest still has work: fix the cause, re-run the gate, then clean up.
   - **Never delete mid-loop.** The iteration cap counts from `self-improve/SHARED_TASK_NOTES.md`, and Step 8 reads intent from `self-improve/loop-delivery.json`; removing either between iterations breaks the loop's own bookkeeping.
@@ -135,7 +143,7 @@ When a decision is destructive (deleting the loop's working files, closing a PR,
   - **Verifying cleanup is a discovery search, not a remembered list.** When asked whether leftovers exist, enumerate the locations with `search_files (target='files')` over the real root (e.g. the projects root, then the home directory) and report the exact boundary searched plus the file set returned. Never answer from a recalled project list, a memory entry, or a script's hardcoded repo array — those go stale, and reporting "nothing exists anywhere" from an unsearched scope is a false negative. If a search errors, times out, or is interrupted, that proves nothing: say the search failed and re-run it scoped, rather than concluding absence.
 
 ### Step 8: Verify Delivery Against the Remote (gate — never skip)
-A loop that trusts its own notes will happily report a PR as delivered after something silently rewrote it. That is not hypothetical: in one run two PR titles were clobbered to `@coderabbitai`, every gate stayed green, and the notes still read "PR opened with body X". The loop had checked the *name* of the artifact, never its value.
+A loop that trusts its own notes will happily report a PR as delivered after something silently rewrote it. That is not hypothetical: in one run two PR titles were clobbered to a placeholder string, every gate stayed green, and the notes still read "PR opened with body X". The loop had checked the *name* of the artifact, never its value.
 
 Read every created PR back from GitHub and compare it field by field against `self-improve/loop-delivery.json`:
 
@@ -150,7 +158,7 @@ The gate checks, per PR: number, exact title, head branch, head SHA prefix, body
 - **Exit 0** → the remote holds what the loop intended. Record it and continue.
 - **Exit non-zero** → **stop.** Do not record the iteration as delivered, do not report the run as finished, and do not start the next iteration. Fix the cause — restore the clobbered field with `gh pr edit`, re-push a moved head, or re-open a closed PR — then re-run the gate until it exits 0.
 - **A merged PR fails the `state` check by design.** The gate asserts `state == OPEN`. Once the operator merges a loop PR, re-running the gate reports `state` FAIL on that PR while every other field (title, head SHA, branch, tag, body) still PASSes. That is the gate correctly refusing to call a *merged* PR an open one — not a defect. The merge is delivery beyond the gate's expectation. Read which check failed before reacting; only a non-`state` FAIL means the remote diverged from intent.
-- **Operator merge policy:** when asked to merge the loop's PRs, merge only the ones that actually received a review and are clean; leave unreviewed (e.g. rate-limited) PRs open. See `references/merging-stacked-prs.md` for the rebase-and-merge procedure.
+- **Operator merge policy:** when asked to merge the loop's PRs, merge only the ones that received the Step 6 agent review and are clean; leave unreviewed PRs open. See `references/merging-stacked-prs.md` for the rebase-and-merge procedure.
 - **Never** edit `self-improve/loop-delivery.json` to make the gate pass. Editing the expectation to match a wrong reality is the exact defect this gate exists to catch; the manifest records intent, not observation.
 - If the gate itself cannot run (no `gh` auth, offline), say so explicitly and mark the iterations *unverified* in `self-improve/SHARED_TASK_NOTES.md`. Never report "delivered" from an unrun gate.
 

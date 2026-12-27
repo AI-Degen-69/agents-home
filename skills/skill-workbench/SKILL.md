@@ -142,7 +142,7 @@ routing, no deploy. It never escalates itself into a full workbench run.
 ## Conventions
 
 - **The worked-on skill is the star.** Title format: `Skill: <name>`, plus group tag when it belongs to one (numbered Pipeline
-  stations `i`–`vii`, or the system skills `local-agent-orchestrator` / `create-issue`).
+  stations `i`–`vii`, or the system skills `dual-role-orchestrator` / `create-issue`).
   Line below: `Path:` + full path; if Junction show `→` target and always work on the
   original. Workbench machinery gets one compact line each.
   Never enumerate steps or check-ids in the headline of the reply.
@@ -190,7 +190,7 @@ explanation line — what dropped it (check-id names from the Step A table). Ful
 score is not detailed. Do not invent scores — only scorer output.
 
 ## Audit Findings 🔍
-[CodeRabbit-style format — see "Finding Format (Required)" below. Findings written
+[Structured finding format — see "Finding Format (Required)" below. Findings written
 one by one in numbered cards (Finding 1, Finding 2...), each backed by code or
 standard, never invented. Open questions go in Open Questions only — not as findings.]
 
@@ -225,11 +225,10 @@ recommendation header and no separate choice menu — this is the same section. 
 stop for operator choice. Do not pick silently. Do not write that something was
 "chosen" before the operator chooses — only "Recommended".
 
-## Finding Format (Required) — CodeRabbit Style
+## Finding Format (Required) — Structured Style
 
 Audit findings displayed in a table grouped by category, followed by detail cards per
-finding — exactly like a CodeRabbit review on GitHub. Finding card structure (three
-lines, blank line between cards):
+finding. Finding card structure (three lines, blank line between cards):
 
 ```markdown
 ## Audit Findings 🔍

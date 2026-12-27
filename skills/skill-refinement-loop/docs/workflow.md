@@ -91,7 +91,7 @@ workspace/
         outputs/
         timing.json      # tokens + duration
         grading.json     # assertion results
-      without_skill/     # or "previous_version" snapshot
+      without_skill/     # or "previous_version" baseline
         outputs/
         timing.json
         grading.json
@@ -101,8 +101,9 @@ workspace/
 Rules:
 
 - Each run gets a clean context — no leftover state from the dev process
-- Snapshot the old version before editing; point the baseline run at the
-  snapshot
+- Record the pre-edit commit (`git rev-parse HEAD`) before editing; point the
+  baseline run at a `git worktree` of that commit, never at a copied skill
+  folder
 - Capture timing — a skill that improves quality but triples token usage is a
   different trade-off than one that's better and cheaper
 

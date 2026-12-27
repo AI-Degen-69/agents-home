@@ -89,7 +89,7 @@ echo "=============================================================="
 # A1: the exact shape that survived on #25 - main plus one merged feature branch.
 V=$(verdict main "$(cat <<'EOF'
 a1b2c3d4e5f6	refs/heads/main
-9f8e7d6c5b4a	refs/heads/i24/correct-the-coderabbit-playbook
+9f8e7d6c5b4a	refs/heads/i24/fix-review-ownership
 EOF
 )")
 echo "  remote heads: main + i24/... (the #25 survivor)"

@@ -3,8 +3,8 @@
 // mismatch between what was intended and what GitHub actually holds.
 //
 // Why this exists: in a real run, two PRs were opened and then had their
-// titles silently clobbered to the literal string "@coderabbitai" by a stray
-// CLI invocation. Nothing errored. The loop's notes still read "PR opened with
+// titles silently clobbered to a placeholder string by a stray CLI
+// invocation. Nothing errored. The loop's notes still read "PR opened with
 // body X", and the run was reported as delivered. The loop had checked the
 // *name* of the thing it created, never its value. This gate closes that gap:
 // intent is written down at creation time, then read back from GitHub and

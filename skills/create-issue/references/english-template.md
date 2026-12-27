@@ -19,7 +19,6 @@ in `SKILL.md` and never copies this file.
 ## 🏷️ Details:
 - **Issue:** [#<id> - <title>](<url-issue>)
 - **Labels:** [Applied labels, e.g. `feature`, `enhancement`, or `quick-fix`]
-- **CodeRabbit Plan:** [Plan requested / Skipped for tiny scope]
 
 ---
 

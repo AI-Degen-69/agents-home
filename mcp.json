@@ -7,16 +7,6 @@
         "Accept": "application/json, text/event-stream"
       }
     },
-    "coderabbit": {
-      "type": "http",
-      "url": "https://docs.coderabbit.ai/mcp",
-      "headers": {
-        "Accept": "application/json, text/event-stream"
-      }
-    },
-    "Figma": {
-      "url": "https://mcp.figma.com/mcp"
-    },
     "polymarket-docs": {
       "args": [
         "C:/Users/Tiger/.gemini/config/sidecars/polymarket_docs_mcp.py"
@@ -24,8 +14,43 @@
       "command": "python",
       "disabled": false
     },
-    "nvidia-app": {
-      "url": "http://127.0.0.1:13508/mcp"
+    "shadcn": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "freebuff-keychain:6636b1e2-49e9-48d6-afc3-d70a248ba62e",
+        "freebuff-keychain:5ad71840-01cf-4f13-8a4f-6e8b9b444a72"
+      ],
+      "env": {}
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "freebuff-keychain:ceac7871-bbdd-4cf0-a0c0-56c421393e7b",
+        "freebuff-keychain:5d008835-977a-48ae-bc9a-a4e5d3d6063b",
+        "freebuff-keychain:05e4ec16-7161-4a86-85eb-502c0280f593"
+      ],
+      "env": {}
+    },
+    "cua-driver": {
+      "type": "stdio",
+      "command": "C:/Users/Tiger/AppData/Local/Programs/Cua/cua-driver/bin/cua-driver.exe",
+      "args": [
+        "freebuff-keychain:7ed80849-c023-4a71-9ec6-af544503dfa6"
+      ],
+      "env": {}
+    },
+    "firecrawl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "freebuff-keychain:b8887589-2999-4920-bff2-7daf290dfb46",
+        "freebuff-keychain:91131ba2-574f-4d1b-ac83-d09b0dd14240"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "freebuff-keychain:ecd3e84b-f9c4-4844-a03b-6e22f314ab77"
+      }
     }
   }
 }

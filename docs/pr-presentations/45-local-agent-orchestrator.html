@@ -168,8 +168,8 @@
           <span class="en">Clean, on feature branch, commits unpushed, no PR</span>
         </button>
         <button class="chip" role="tab" aria-selected="false" data-i="2">
-          PR פתוח, אף אחד לא ביקש סקירה
-          <span class="en">Open PR, no coderabbit review, no trigger from any author</span>
+          PR פתוח, אין עדיין כיסוי סקירה
+          <span class="en">Open PR, no review coverage yet</span>
         </button>
         <button class="chip" role="tab" aria-selected="false" data-i="3">
           PR פתוח עם בדיקות כושלות
@@ -321,9 +321,9 @@
       stop: false
     },
     {
-      row: "Open PR, no coderabbit review, no trigger from any author",
-      next: "With approval, post @coderabbitai review",
-      why: "PR פתוח ואף אחד עוד לא ביקש סקירה. מבקשים אישור, מפרסמים את הטריגר בנוסח הקבוע, ומעבירים את התשובה לשלב הבא.",
+      row: "Open PR, no review coverage yet",
+      next: "v-babysit-pr-and-merge",
+      why: "PR פתוח ועדיין אין כיסוי סקירה. שלב V מריץ סקירת סוכן או משתמש בראיות משלב IV.",
       stop: false
     },
     {

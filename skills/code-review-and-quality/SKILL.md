@@ -1,13 +1,13 @@
 ---
 name: code-review-and-quality
-description: Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch.
+description: Conducts multi-axis code review with a separate spec-compliance axis. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality and confirm the change matches its originating spec before it enters the main branch.
 ---
 
 # Code Review and Quality
 
 ## Overview
 
-Multi-dimensional code review with quality gates. Every change gets reviewed before merge — no exceptions. Review covers five axes: correctness, readability, architecture, security, and performance.
+Multi-dimensional code review with quality gates. Every change gets reviewed before merge — no exceptions. Review covers five code axes: correctness, readability, architecture, security, and performance. A separate **Spec axis** checks that the change built what the issue or spec asked for.
 
 **The approval standard:** Approve a change when it definitely improves overall code health, even if it isn't perfect. Perfect code doesn't exist — the goal is continuous improvement. Don't block a change because it isn't exactly how you would have written it. If it improves the codebase and follows the project's conventions, approve it.
 
@@ -64,6 +64,8 @@ Does the change fit the system's design?
 
 ### 4. Security
 
+Scope this pass to changes that touch untrusted input, authentication, secrets, network boundaries, or dependencies. For other changes, check for secrets and skip the rest.
+
 For detailed security guidance, see `security-and-hardening`. Does the change introduce vulnerabilities?
 
 - Is user input validated and sanitized?
@@ -85,6 +87,28 @@ For detailed profiling and optimization, see `performance-optimization`. Does th
 - Any unnecessary re-renders in UI components?
 - Any missing pagination on list endpoints?
 - Any large objects created in hot paths?
+
+## Spec Axis (review separately)
+
+The five axes judge the code. This axis judges the intent. Run it whenever the change came from an issue, spec, or plan.
+
+1. Find the spec: an issue or PR reference in the commit messages, a file under `docs/specs/` or `docs/plans/`, or the plan written by `ii-plan-issue`. If none exists, say so and skip the axis.
+2. Report only three kinds of finding:
+   - **Missing or partial**: a requirement the spec asked for that the diff does not deliver.
+   - **Scope creep**: behaviour the diff adds that the spec did not ask for.
+   - **Wrong implementation**: a requirement that looks present but does not do what the spec says.
+3. Quote the spec line for every finding.
+4. Report under `## Spec`. Do not merge or rerank it against the five axes. A change can pass every code axis and fail the spec, or the reverse.
+
+## Parallel Sub-Agent Mode (optional)
+
+Use two fresh-context sub-agents when the diff is large or the spec is substantial. Fresh context keeps the two verdicts independent.
+
+- **Code agent**: give it the diff commands, the repo's standards files, and the five code axes. Ask for findings per file, each labelled Critical, Required, Optional, or Nit. Under 400 words.
+- **Spec agent**: give it the diff commands and the spec path or contents. Ask for missing, scope creep, and wrong implementation. Quote the spec line for each finding. Under 400 words.
+- Run both in one batch. Aggregate under `## Code` and `## Spec`. Do not rerank across the two.
+
+Skip this mode for small diffs. The single-pass review above is enough.
 
 ## Structural Remedies
 
@@ -307,6 +331,11 @@ For triaging `npm audit` findings and supply-chain risk (typosquatting, compromi
 
 ### Context
 - [ ] I understand what this change does and why
+
+### Spec
+- [ ] The originating spec or issue is found and linked
+- [ ] No requirement is missing or partial
+- [ ] No behaviour is added that the spec did not ask for
 
 ### Correctness
 - [ ] Change matches spec/task requirements

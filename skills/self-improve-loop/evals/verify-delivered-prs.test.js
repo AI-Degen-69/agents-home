@@ -96,12 +96,12 @@ test('PASSES when the remote matches the manifest exactly', () => {
 });
 
 test('FAILS when the title was clobbered (the real defect)', () => {
-  const r = runGate({ pr: { ...GOOD_PR, title: '@coderabbitai' } });
+  const r = runGate({ pr: { ...GOOD_PR, title: '@reviewbot-placeholder' } });
   assert.equal(r.code, 1);
   assert.match(r.out, /FAIL\s+title/);
   // Both sides named, so the operator sees what happened without guessing.
   assert.match(r.out, /expected: \[IMPROVE\] Update version labels/);
-  assert.match(r.out, /actual:\s+@coderabbitai/);
+  assert.match(r.out, /actual:\s+@reviewbot-placeholder/);
   assert.match(r.err, /Do NOT record these iterations as delivered/);
 });
 
@@ -186,7 +186,7 @@ test('checks every PR in the manifest, not just the first', () => {
   const m = manifestFor();
   m.prs.push({ ...m.prs[0], iteration: 2, number: 61, title: 'second PR' });
   // Both are reported, and the clobbered title is caught on both.
-  const r = runGate({ manifest: m, pr: { ...GOOD_PR, title: '@coderabbitai' } });
+  const r = runGate({ manifest: m, pr: { ...GOOD_PR, title: '@reviewbot-placeholder' } });
   assert.equal(r.code, 1);
   assert.match(r.out, /PR #60/);
   assert.match(r.out, /PR #61/);

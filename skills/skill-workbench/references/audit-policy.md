@@ -54,9 +54,10 @@ so and skip — do not invent filler.
 This flow is generic — the workbench uses it on any target skill, including its
 own helpers (`skill-creator`, `skill-refinement-loop`, or any future one).
 
-1. **Snapshot** — copy the original skill folder to `evals/snapshots/` (inside
-   the *target's* evals dir when it has one, else `evals/snapshots/<name>-vN/`
-   in the workbench workspace) before any edit.
+1. **Git baseline** - record the pre-edit commit with `git rev-parse HEAD`
+   before any edit. Never copy the skill folder into `evals/` or anywhere in
+   the skills root: a second copy breaks validation, harness loading, and the
+   file map. To run a baseline, use `git worktree add <temp-path> <commit>`.
 2. **Duplicate scan** — content repeated between SKILL.md and `references/`
    or `docs/`: keep one canonical copy, replace the other with a pointer.
 3. **Contradiction scan** — instructions that diverge between SKILL.md and its

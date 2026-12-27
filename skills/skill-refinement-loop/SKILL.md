@@ -105,7 +105,7 @@ Each assertion must be checkable. "The output is good" is not checkable.
 From `references/sources.md` — the agentskills.io entry:
 
 - Each run gets a clean context
-- Snapshot the old version before editing; point the baseline run at the snapshot
+- Record the pre-edit commit (`git rev-parse HEAD`) before editing; point the baseline run at a `git worktree` of that commit, never at a copied skill folder
 - Capture timing
 
 ### 1e. Grade with deterministic checks first, LLM-as-judge selectively

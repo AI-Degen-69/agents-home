@@ -20,7 +20,7 @@ Activate this skill when the user:
 
 Call `resolve-library-id` with:
 
-- `libraryName`: The library name extracted from the user's question
+- `libraryName`: The library name extracted from the user's question (e.g., 'Next.js', 'React', 'Prisma')
 - `query`: What to look up in the library's documentation (improves relevance ranking)
 
 ### Step 2: Select the Best Match
@@ -29,14 +29,17 @@ From the resolution results, choose based on:
 
 - Exact or closest name match to what the user asked for
 - Higher benchmark scores indicate better documentation quality
-- If the user mentioned a version (e.g., "React 19"), prefer version-specific IDs
+- Source reputation (High or Medium)
+- If the user mentioned a version (e.g., "React 19") or the project pins one, use the matching version ID (e.g., `/org/project/version`) or pass it in Step 3
 
 ### Step 3: Fetch the Documentation
 
 Call `query-docs` with:
 
-- `libraryId`: The selected Context7 library ID (e.g., `/vercel/next.js`)
+- `libraryId`: The selected Context7 library ID (e.g., `/vercel/next.js` or `/vercel/next.js/v16.2.9`)
 - `query`: What to look up in the library's documentation, scoped to a single concept
+- `language` (optional): Programming language ('TypeScript', 'Python', 'Go', etc.) to rank matching code examples first
+- `version` (optional): Project version or pinned version (e.g., `19`, `15.4.3`)
 
 If the user's question spans multiple distinct concepts (e.g. routing and auth and caching), make a separate `query-docs` call per concept with the same library ID, unless the question is about how the concepts interact — combined queries dilute ranking and return shallow results for each topic.
 
@@ -52,5 +55,5 @@ Incorporate the fetched documentation into your response:
 
 - **Be specific**: Describe what to look up in the library's documentation, but keep each query to a single concept
 - **One topic per query**: Split multi-topic questions into separate `query-docs` calls — resolve the library ID once, then query per concept, unless the question is about how the concepts interact
-- **Version awareness**: When users mention versions ("Next.js 16", "React 19"), use version-specific library IDs if available from the resolution step
+- **Version awareness**: When users mention versions ("Next.js 16", "React 19") or the project pins one, prefer version-specific library IDs from resolution or pass the version
 - **Prefer official sources**: When multiple matches exist, prefer official/primary packages over community forks

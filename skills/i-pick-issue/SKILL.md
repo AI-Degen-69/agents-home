@@ -11,14 +11,14 @@ chain.
 
 ## Router Gate & Boundary (read first)
 
-**Gate:** before any work, check repo state. If the branch is dirty, commits are unpushed, or a PR is open — run `local-agent-orchestrator` first and follow its decision. Never start new Issue work on top of unfinished work.
+**Gate:** before any work, check repo state. If the branch is dirty, commits are unpushed, or a PR is open — run `dual-role-orchestrator` first and follow its decision. Never start new Issue work on top of unfinished work.
 
 **Boundary:** this skill owns Issue work — anything that starts from (or will end as) a GitHub issue with a PR. Ad-hoc requests (quick questions, small fixes, exploration, "where is X") are not Issue work: say so in one line, route to `using-agent-skills`, and stop. Ambiguous? If it will end in a PR on code, it is Issue work. Still ambiguous? Ask one question.
 
 ## Pipeline Position
 
 - **Station:** Station I of VI (single entry point for Issue work)
-- **Previous Station:** `local-agent-orchestrator` (state gate — only when the tree is dirty, commits are unpushed, or a PR is open)
+- **Previous Station:** `dual-role-orchestrator` (state gate — only when the tree is dirty, commits are unpushed, or a PR is open)
 - **Next Station:** `quick-fix` (only when the recommendation is `quick-fix`-labeled or the operator explicitly requested the lane, **and** the §1a gate passes, **and** the operator picks it) or `ii-plan-issue <issue-id>` (Plan)
 
 ---
@@ -41,7 +41,7 @@ Every invocation of this skill begins with the **Discovery Station**, regardless
    Propose a concrete order of work (unblockers and core infrastructure before dependent features, quick wins vs. deep changes), and explicitly highlight the single recommended issue to start. By default the recommended issue IS the selected one — the run proceeds with it unless the operator overrides. The report header and wording follow `references/english-template.md`. No separate recommendation screen, and no separate "pick a number" menu: the alternatives are one line under the recommendation.
 4. **Confirm or override:**
    Present the recommended (auto-selected) issue and proceed with it. The operator may override with another issue number at any point before Station II starts.
-5. **Route non-issue states:** no open issues and the operator has a brand-new idea → `create-issue`. No open issues and nothing new → say so and route to `local-agent-orchestrator`.
+5. **Route non-issue states:** no open issues and the operator has a brand-new idea → `create-issue`. No open issues and nothing new → say so and route to `dual-role-orchestrator`.
 
 ### 1a. Quick-Fix Lane Check (run before the execution-mode gate)
 
@@ -61,7 +61,7 @@ one-sentence idea, and a stale or optimistic one is exactly the case the gate ex
 **Not `quick-fix`-labeled and not explicitly requested → skip the gate entirely.** Print no gate block, offer
 no quick-fix option, and continue to the execution-mode gate (§1b) directly.
 
-- **All 7 boxes pass** → present the confirmed issue as the quick option and let the operator choose: **quick fix** (push straight to `main`, no PR, no reviews, no CodeRabbit) or the **full pipeline**. If the operator changes the issue after this check, rerun §1a for the newly confirmed issue before offering or handing off. If they choose quick, hand off the confirmed issue ID **with its 7-box verdict** so `quick-fix` re-checks only size and its own diff instead of re-reading the issue — and skip the execution-mode gate entirely, there are no stations to step through.
+- **All 7 boxes pass** → present the confirmed issue as the quick option and let the operator choose: **quick fix** (push straight to `main`, no PR, no reviews) or the **full pipeline**. If the operator changes the issue after this check, rerun §1a for the newly confirmed issue before offering or handing off. If they choose quick, hand off the confirmed issue ID **with its 7-box verdict** so `quick-fix` re-checks only size and its own diff instead of re-reading the issue — and skip the execution-mode gate entirely, there are no stations to step through.
 - **Any box fails** → the full pipeline runs as usual, and remove the label so a later session is not misled:
   `gh issue edit <number> --remove-label "quick-fix"`.
 
@@ -130,11 +130,11 @@ Only after the operator selected an issue (step 4) AND an execution mode (step 1
 
 ### Step 4: Station IV — Review & Ship (`iv-review-build-and-pr`)
 
-- Hand off to `iv-review-build-and-pr` to run: the proof-before-review gate (Step 0: live browser check or targeted tests — failure returns to `iiib-iterate-after-build`), the OCR delegation scan, dynamic stack-matched reviewers plus the Spec axis (diff vs issue and `tasks/plan.md`: missing / added-not-asked / implemented-wrong), local fix commits, the final verification gate, then push the feature branch and open the PR with `@coderabbitai summary` and review trigger.
+- Hand off to `iv-review-build-and-pr` to run: the proof-before-review gate (Step 0: live browser check or targeted tests — failure returns to `iiib-iterate-after-build`), the OCR delegation scan, dynamic stack-matched reviewers plus the Spec axis (diff vs issue and `tasks/plan.md`: missing / added-not-asked / implemented-wrong), local fix commits, the final verification gate, then push the feature branch and open the PR with an agent-written `[TAG]` title and full PR body.
 
 ### Step 5: Station V — Babysit PR & Merge (`v-babysit-pr-and-merge`)
 
-- Hand off to `v-babysit-pr-and-merge` to track CodeRabbit review (5m-4m-3m-2m-1m countdown or agent fallback on quota limit), resolve comments, squash merge on green CI, and fast-forward the local base branch (`git pull --ff-only`).
+- Hand off to `v-babysit-pr-and-merge` to verify review coverage (Station IV evidence + delta check, or agent review), resolve comments, squash merge on green CI, and fast-forward the local base branch (`git pull --ff-only`).
 
 ### Step 5B: Retro (Optional) — Post-Merge Session Analysis
 

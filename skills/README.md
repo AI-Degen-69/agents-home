@@ -19,21 +19,20 @@ via links back to the canonical folder — **and the link type matters per harne
 
 ## Global Issue-to-PR Pipeline (Stations I–VI + system skills)
 
-The canonical delivery pipeline lives in numbered folders (`i-pick-issue` through `vi-close-pipeline`). **A numbered prefix means the skill is a step in the chain, invoked in order — I → II → III → IIIB → IV → V → VI.** Everything without a numeral is a system skill: the `local-agent-orchestrator` state gate, the `create-issue` intake branch, the `quick-fix` fast lane, the `retro` post-merge analysis skill, and the ad-hoc `present-pr` visual presentation skill.
-Detailed documentation of the entire pipeline and its reporting rules is in:
-👉 [`issue-to-pr-skill-workflow.md`](../docs/issue-to-pr-skill-workflow.md) — it summarizes the rules and points to each station's local-only template for the exact Hebrew shape.
+The canonical delivery pipeline lives in numbered folders (`i-pick-issue` through `vi-close-pipeline`). **A numbered prefix means the skill is a step in the chain, invoked in order — I → II → III → IIIB → IV → V → VI.** Everything without a numeral is a system skill: the `dual-role-orchestrator` state gate, the `create-issue` intake branch, the `quick-fix` fast lane, the `retro` post-merge analysis skill, and the ad-hoc `present-pr` visual presentation skill.
+Each numbered station's `SKILL.md` owns its exact steps and reporting rules. Local templates in a station folder hold the exact Hebrew shape.
 
 | Step | Canonical Name | Purpose |
 |---|---|---|---|
-| **Gate** (not numbered, runs before I) | `local-agent-orchestrator` | State gate and small-task orchestrator — inspect git/PR state, start a missing `coderabbit` review early, decide act-vs-prompt and fresh-vs-same session, route the prompt to the cheapest capable model from the live inventory, then carry the git work through commit/push/PR |
+| **Gate** (not numbered, runs before I) | `dual-role-orchestrator` | State gate and dual-role orchestrator - inspect git/PR state, decide act-vs-prompt and fresh-vs-same session, route the prompt to the cheapest capable model from the live inventory, then carry the git work through commit/push/PR; or execute the delegated prompt and report back |
 | **I** | `i-pick-issue` | Pick & Orchestrate — Discovery (backlog mapping, prioritizing) → operator picks the issue → execution-mode gate → drives II–VI |
-| **Intake** (branch off I, not numbered) | `create-issue` | Intake branch — raw idea → researched GitHub issue (`[TAG]` title, only relevant existing labels), then posts its own `@coderabbitai plan` request (prompt body only; skipped only for genuinely trivial work; no wait, no retry); its output re-enters Discovery |
-| **Lane** (not numbered, diverts from I, II, III, IV) | `quick-fix` | Fast lane for trivial work — verifies, commits, and pushes **straight to the base branch**, skipping II–VI: no branch, no PR, no reviewers, no CodeRabbit wait. Gated by a hard 7-box checklist (all must pass, no override) behind a **label precondition** — a divert station runs the gate only for a `quick-fix`-labeled issue (Station I also on an explicit operator request); direct `/quick-fix` always runs the full gate. Any failure routes back into the normal pipeline. Exits to `i-pick-issue` |
-| **II** | `ii-plan-issue` | Define & Plan (right-sizing, spec, constraints, reads any `coderabbitai` plan comment as a non-binding suggestion, tasks/plan.md) |
+| **Intake** (branch off I, not numbered) | `create-issue` | Intake branch — raw idea → researched GitHub issue (`[TAG]` title, only relevant existing labels); its output re-enters Discovery |
+| **Lane** (not numbered, diverts from I, II, III, IV) | `quick-fix` | Fast lane for trivial work — verifies, commits, and pushes **straight to the base branch**, skipping II–VI: no branch, no PR, no reviewers, no review wait. Gated by a hard 7-box checklist (all must pass, no override) behind a **label precondition** — a divert station runs the gate only for a `quick-fix`-labeled issue (Station I also on an explicit operator request); direct `/quick-fix` always runs the full gate. Any failure routes back into the normal pipeline. Exits to `i-pick-issue` |
+| **II** | `ii-plan-issue` | Define & Plan (right-sizing, spec, constraints, tasks/plan.md) |
 | **III** | `iii-build-plan` | Build (TDD, atomic commits, skill routing, code simplification) |
 | **IIIB** | `iiib-iterate-after-build` | Iterate After Build (free-text corrections on a fresh build → specialist fix loop, no push) |
 | **IV** | `iv-review-build-and-pr` | Review, Verify & Ship (multi-axis review, test gate, push branch, open PR) |
-| **V** | `v-babysit-pr-and-merge` | Babysit PR & Merge (CodeRabbit 1-round tracking, triage, squash merge, pull base) |
+| **V** | `v-babysit-pr-and-merge` | Babysit PR & Merge (CI checks, comment triage, squash merge, pull base) |
 | **V→VI** (optional, not numbered) | `retro` | Post-Merge Retro (periodic session analysis → environment improvements: navigation pointers, automated checks, CODING_STANDARDS.md; operator approves) |
 | **VI** | `vi-close-pipeline` | Close Pipeline (signal-based prune in any layout, issue close, on-the-spot dead-code exception, Clean Exit Gate — base branch pushed & spotless) |
 | ad-hoc (not numbered) | `present-pr` | Visual HTML presentation / explain-mode — suggested by Station VI, runnable any time |
@@ -67,7 +66,7 @@ fails on any reparse point in the target — so that repo holds real copies by d
 **Its own scripts own that job. Do not re-implement them here.**
 
 ```powershell
-cd C:\Users\Tiger\issue-to-pr-skills
+cd C:\Users\Tiger\projects\issue-to-pr-skills
 npm run validate:mirror   # verify-mirror.js + sync-from-canonical.js --check
 npm run sync              # copy from canonical, applying the REWRITE table
 npm run check             # validate + validate:mirror — the release gate
@@ -91,8 +90,9 @@ start referencing a new helper and both lists stay agreed on the old set.
 
 `scripts/pipeline-closure.js` closes that gap. It derives the set transitively from
 the stations (a reference = a backticked token naming a real skill folder, the same
-convention `validate-lib.js` uses), skipping `evals/snapshots/` and `evals/iteration-*`
-because those are historical baselines:
+convention `validate-lib.js` uses), skipping `evals/iteration-*` because those are
+historical baselines. A copied `evals/snapshots/` folder is not a baseline: the
+validator rejects it, and git holds the real history.
 
 ```powershell
 node .\scripts\pipeline-closure.js                                   # 10 stations + 36 helpers
