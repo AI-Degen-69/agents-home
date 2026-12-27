@@ -1,4 +1,838 @@
 {
+  "version": 3,
+  "skills": {
+    "pattern-detection": {
+      "source": "akillness/oh-my-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/akillness/oh-my-skills.git",
+      "skillPath": ".agent-skills/pattern-detection/SKILL.md",
+      "skillFolderHash": "3fb87f8508b12d2a1266e830af30593cbf10c332",
+      "installedAt": "2026-07-20T00:43:26.645Z",
+      "updatedAt": "2026-07-20T00:43:26.645Z"
+    },
+    "deploy-to-vercel": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
+      "installedAt": "2026-07-20T20:06:41.055Z",
+      "updatedAt": "2026-07-20T20:06:41.055Z"
+    },
+    "i-have-adhd": {
+      "source": "ayghri/i-have-adhd",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
+      "skillPath": "skills/i-have-adhd/SKILL.md",
+      "skillFolderHash": "871e88cbe9b167670c170c53c8173c68609a2ae9",
+      "installedAt": "2026-08-08T09:16:06.777Z",
+      "updatedAt": "2026-09-04T05:56:48.694Z"
+    },
+    "api-and-interface-design": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "skillFolderHash": "f7eefe1133c8540d00f279a171053cc9551ec5c4",
+      "installedAt": "2026-09-03T09:20:12.112Z",
+      "updatedAt": "2026-09-03T09:20:12.112Z"
+    },
+    "browser-testing-with-devtools": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+      "skillFolderHash": "42be59520831f02c46bce7bed1aac6ab0592947c",
+      "installedAt": "2026-09-03T09:20:12.114Z",
+      "updatedAt": "2026-09-03T09:20:12.114Z"
+    },
+    "ci-cd-and-automation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "skillFolderHash": "34db321777a17e268ac425f0f7f2501dda55c955",
+      "installedAt": "2026-09-03T09:20:12.116Z",
+      "updatedAt": "2026-09-03T09:20:12.116Z"
+    },
+    "code-review-and-quality": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "skillFolderHash": "8c26aef07c0ac94770d48ed68e72c0fd585420a6",
+      "installedAt": "2026-09-03T09:20:12.118Z",
+      "updatedAt": "2026-09-03T09:20:12.118Z"
+    },
+    "code-simplification": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "skillFolderHash": "15b6e21924188ee46402a8c91963162fd9056c7d",
+      "installedAt": "2026-09-03T09:20:12.12Z",
+      "updatedAt": "2026-09-03T09:20:12.12Z"
+    },
+    "constraint-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/constraint-driven-development/SKILL.md",
+      "skillFolderHash": "1a25910ac583dc0cd2f481ee6a27d883dc3a72dc",
+      "installedAt": "2026-09-03T09:20:12.121Z",
+      "updatedAt": "2026-09-03T09:20:12.121Z"
+    },
+    "context-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/context-engineering/SKILL.md",
+      "skillFolderHash": "453c3e8d973ddb10402b7c4e6b0d7fce295a43a8",
+      "installedAt": "2026-09-03T09:20:12.123Z",
+      "updatedAt": "2026-09-03T09:20:12.123Z"
+    },
+    "debugging-and-error-recovery": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "skillFolderHash": "97a66b4d4750b1b5108da8633104bb1e020275ab",
+      "installedAt": "2026-09-03T09:20:12.124Z",
+      "updatedAt": "2026-09-03T09:20:12.124Z"
+    },
+    "deprecation-and-migration": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md",
+      "skillFolderHash": "452a130309afc52a26beceb21f1467936e53a37c",
+      "installedAt": "2026-09-03T09:20:12.126Z",
+      "updatedAt": "2026-09-03T09:20:12.126Z"
+    },
+    "documentation-and-adrs": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "skillFolderHash": "85f57bdd7dcddaa589c6f36e8ac87423005c3de0",
+      "installedAt": "2026-09-03T09:20:12.127Z",
+      "updatedAt": "2026-09-03T09:20:12.127Z"
+    },
+    "doubt-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "skillFolderHash": "385c1dbda7db05fac824808e18239ee9d29cfce7",
+      "installedAt": "2026-09-03T09:20:12.129Z",
+      "updatedAt": "2026-09-03T09:20:12.129Z"
+    },
+    "frontend-ui-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "skillFolderHash": "893e7558baef6a0773aec4c152ca8bccd544fa03",
+      "installedAt": "2026-09-03T09:20:12.13Z",
+      "updatedAt": "2026-09-03T09:20:12.13Z"
+    },
+    "git-workflow-and-versioning": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "skillFolderHash": "116794299a8929231257cdade82bd87bd0986321",
+      "installedAt": "2026-09-03T09:20:12.132Z",
+      "updatedAt": "2026-09-03T09:20:12.132Z"
+    },
+    "idea-refine": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "skillFolderHash": "14f474d8f51370ddd9127ff3d171810a1acf891a",
+      "installedAt": "2026-09-03T09:20:12.133Z",
+      "updatedAt": "2026-09-03T09:20:12.133Z"
+    },
+    "incremental-implementation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "skillFolderHash": "cc6920585c0808b8fbf368f6705a1a806193ebf2",
+      "installedAt": "2026-09-03T09:20:12.134Z",
+      "updatedAt": "2026-09-03T09:20:12.134Z"
+    },
+    "interview-me": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/interview-me/SKILL.md",
+      "skillFolderHash": "0797d64561cca6ad975d9e5d1f1497cba83a517b",
+      "installedAt": "2026-09-03T09:20:12.135Z",
+      "updatedAt": "2026-09-03T09:20:12.135Z"
+    },
+    "observability-and-instrumentation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "skillFolderHash": "04c46139d6ee4c845e9d8d4e064fb615ac9af18e",
+      "installedAt": "2026-09-03T09:20:12.136Z",
+      "updatedAt": "2026-09-03T09:20:12.136Z"
+    },
+    "performance-optimization": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "skillFolderHash": "d7cc0bec423819ebe153ec70177caaec4bad3fea",
+      "installedAt": "2026-09-03T09:20:12.138Z",
+      "updatedAt": "2026-09-03T09:20:12.138Z"
+    },
+    "planning-and-task-breakdown": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "skillFolderHash": "3045f95a156dc71d7b5ac1e29ce795bb5cac2b71",
+      "installedAt": "2026-09-03T09:20:12.14Z",
+      "updatedAt": "2026-09-03T09:20:12.14Z"
+    },
+    "security-and-hardening": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "skillFolderHash": "18f46d79895565f249af99fd99d288e69393e58d",
+      "installedAt": "2026-09-03T09:20:12.141Z",
+      "updatedAt": "2026-09-03T09:20:12.141Z"
+    },
+    "shipping-and-launch": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "skillFolderHash": "01cc4700a30c507b4406d98c428d02b3df7671ec",
+      "installedAt": "2026-09-03T09:20:12.142Z",
+      "updatedAt": "2026-09-03T09:20:12.142Z"
+    },
+    "source-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "skillFolderHash": "d88d094056a158b53859e29181b15a56a6acd910",
+      "installedAt": "2026-09-03T09:20:12.143Z",
+      "updatedAt": "2026-09-03T09:20:12.143Z"
+    },
+    "spec-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "skillFolderHash": "3f7ea0883fced84b5338688c915ce6e0435e35f3",
+      "installedAt": "2026-09-03T09:20:12.145Z",
+      "updatedAt": "2026-09-03T09:20:12.145Z"
+    },
+    "test-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "skillFolderHash": "b5f106f5bf4a9b07bbef660602b01764029d2fbf",
+      "installedAt": "2026-09-03T09:20:12.147Z",
+      "updatedAt": "2026-09-03T09:20:12.147Z"
+    },
+    "using-agent-skills": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "skillPath": "skills/using-agent-skills/SKILL.md",
+      "skillFolderHash": "72b68da3152a96bbe8cb6a24a666fc39929378db",
+      "installedAt": "2026-09-03T09:20:12.148Z",
+      "updatedAt": "2026-09-03T09:20:12.148Z"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "e2e92e7b4b8229253ed5c8e81dc65463fdeddda5",
+      "pluginName": "humanizer",
+      "installedAt": "2026-09-04T05:50:05.719Z",
+      "updatedAt": "2026-09-04T05:50:05.719Z"
+    },
+    "agent-reach": {
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "skillFolderHash": "5095f2b6ccc6a0cdda1ad4cbf067ad279a418d95",
+      "installedAt": "2026-09-04T05:57:24.741Z",
+      "updatedAt": "2026-09-04T05:57:24.741Z"
+    },
+    "youtube-full": {
+      "source": "ZeroPointRepo/youtube-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ZeroPointRepo/youtube-skills.git",
+      "skillPath": "skills/youtube-full/SKILL.md",
+      "skillFolderHash": "286d0e3ab49bdb29a7208c69d8fcc119536120ae",
+      "installedAt": "2026-09-04T05:57:46.933Z",
+      "updatedAt": "2026-09-04T05:57:46.933Z"
+    },
+    "eli5": {
+      "source": "anthropics/claude-plugins-community",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-community.git",
+      "skillPath": "eli5/skills/eli5/SKILL.md",
+      "skillFolderHash": "d16165120b7658216c79601b0ee568f42e540961",
+      "installedAt": "2026-09-04T21:41:43.970Z",
+      "updatedAt": "2026-09-04T21:41:43.970Z"
+    },
+    "diagnosing-bugs": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "click-path-audit": {
+      "source": "community",
+      "sourceType": "local",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "verification-before-completion": {
+      "source": "community",
+      "sourceType": "local",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "local-agent-orchestrator": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/local-agent-orchestrator/SKILL.md",
+      "installedAt": "2026-09-22T00:00:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z"
+    },
+    "code-reviewer": {
+      "skillPath": "agents/code-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "python-reviewer": {
+      "skillPath": "agents/python-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "go-reviewer": {
+      "skillPath": "agents/go-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "rust-reviewer": {
+      "skillPath": "agents/rust-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "database-reviewer": {
+      "skillPath": "agents/database-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "security-reviewer": {
+      "skillPath": "agents/security-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "typescript-reviewer": {
+      "skillPath": "agents/typescript-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "react-reviewer": {
+      "skillPath": "agents/react-reviewer.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "silent-failure-hunter": {
+      "skillPath": "agents/silent-failure-hunter.md",
+      "installedAt": "2026-09-22T12:00:00.000Z",
+      "updatedAt": "2026-09-22T12:00:00.000Z",
+      "kind": "agent"
+    },
+    "build-error-resolver": {
+      "skillPath": "agents/build-error-resolver.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "react-build-resolver": {
+      "skillPath": "agents/react-build-resolver.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "go-build-resolver": {
+      "skillPath": "agents/go-build-resolver.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "rust-build-resolver": {
+      "skillPath": "agents/rust-build-resolver.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "tdd-guide": {
+      "skillPath": "agents/tdd-guide.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "refactor-cleaner": {
+      "skillPath": "agents/refactor-cleaner.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "type-design-analyzer": {
+      "skillPath": "agents/type-design-analyzer.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "code-explorer": {
+      "skillPath": "agents/code-explorer.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "doc-updater": {
+      "skillPath": "agents/doc-updater.md",
+      "installedAt": "2026-09-22T15:00:00.000Z",
+      "updatedAt": "2026-09-22T15:00:00.000Z",
+      "kind": "agent"
+    },
+    "better-auth-best-practices": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/better-auth-best-practices/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "brainstorming": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "cleanup-user-home": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/cleanup-user-home/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "code-research": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/code-research/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "cua-driver": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/cua-driver/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "executing-plans": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "explore": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/explore/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "extract-design-system": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/extract-design-system/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "feature-research": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/feature-research/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "frontend-design": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "create-issue": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/create-issue/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "ii-plan-issue": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/ii-plan-issue/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "iii-build-plan": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/iii-build-plan/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "iiib-iterate-after-build": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/iiib-iterate-after-build/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "iv-review-build-and-pr": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/iv-review-build-and-pr/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "morph-migrate": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/morph-migrate/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "nodejs-backend-patterns": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/nodejs-backend-patterns/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-adapter-author": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-adapter-author/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-autofix": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-autofix/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-browser": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-browser/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-browser-sitemap": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-browser-sitemap/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-sitemap-author": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-sitemap-author/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "opencli-usage": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/opencli-usage/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "pdf": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/pdf/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "performance": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/performance/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "planning-with-files": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/planning-with-files/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "ps1-theme-audit": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/ps1-theme-audit/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "self-improve-loop": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/self-improve-loop/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "shadcn": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "skill-creator": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "skill-refinement-loop": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/skill-refinement-loop/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "skill-workbench": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/skill-workbench/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "system-connector": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/system-connector/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "tailwind-design-system": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/tailwind-design-system/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "typescript-advanced-types": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/typescript-advanced-types/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "v-babysit-pr-and-merge": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/v-babysit-pr-and-merge/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "vercel-react-native-skills": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/vercel-react-native-skills/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "vercel-react-view-transitions": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/vercel-react-view-transitions/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "vi-present-pr": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/vi-present-pr/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "vii-prune-artifacts": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/vii-prune-artifacts/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "workspace-memory": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/workspace-memory/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "writing-plans": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "i-pick-issue": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": "skills/i-pick-issue/SKILL.md",
+      "installedAt": "2026-09-22T07:03:18.000Z",
+      "updatedAt": "2026-09-22T07:03:18.000Z"
+    },
+    "orca-cli": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/stablyai/orca.git",
+      "skillPath": "skills/orca-cli/SKILL.md",
+      "skillFolderHash": "572f7952ac451a30a9c2451b472a639b125ee584",
+      "installedAt": "2026-09-28T23:40:39.693Z",
+      "updatedAt": "2026-09-28T23:40:39.693Z"
+    },
+    "orchestration": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/stablyai/orca.git",
+      "skillPath": "skills/orchestration/SKILL.md",
+      "skillFolderHash": "b0cd1d58b0c317cf7c3726fef7e6b1197c405246",
+      "installedAt": "2026-09-28T23:40:39.698Z",
+      "updatedAt": "2026-09-28T23:40:39.698Z"
+    },
+    "data-analyst": {
+      "source": "cline/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cline/skills.git",
+      "skillPath": "skills/data-analyst/SKILL.md",
+      "skillFolderHash": "b6906ead1637d1222b31d9bd5666957143b7a28b",
+      "installedAt": "2026-09-30T15:46:31.976Z",
+      "updatedAt": "2026-09-30T15:46:31.976Z"
+    },
+    "autofix": {
+      "source": "coderabbitai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/coderabbitai/skills.git",
+      "skillPath": "skills/autofix/SKILL.md",
+      "skillFolderHash": "86943cf54a86526ab96d55db6afcb329b3420634",
+      "installedAt": "2026-11-01T12:44:11.475Z",
+      "updatedAt": "2026-11-01T12:44:11.475Z"
+    },
+    "polymarket-analyzer": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-analyzer/SKILL.md",
+      "skillFolderHash": "7150804838969baf1a09daa8a73a4220a57dacf4",
+      "installedAt": "2026-11-01T21:03:42.634Z",
+      "updatedAt": "2026-11-01T21:03:42.634Z"
+    },
+    "polymarket-live-executor": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-live-executor/SKILL.md",
+      "skillFolderHash": "a496deb23bbcd3aa532340fba14e29ad0baee1ea",
+      "installedAt": "2026-11-01T21:03:42.644Z",
+      "updatedAt": "2026-11-01T21:03:42.644Z"
+    },
+    "polymarket-monitor": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-monitor/SKILL.md",
+      "skillFolderHash": "36b26255b29f4d652743f7867d2d3d435d391cd7",
+      "installedAt": "2026-11-01T21:03:42.651Z",
+      "updatedAt": "2026-11-01T21:03:42.651Z"
+    },
+    "polymarket-paper-trader": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-paper-trader/SKILL.md",
+      "skillFolderHash": "eae3f0474aa264915a8b6d07893f1a2ae926661f",
+      "installedAt": "2026-11-01T21:03:42.657Z",
+      "updatedAt": "2026-11-01T21:03:42.657Z"
+    },
+    "polymarket-scanner": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-scanner/SKILL.md",
+      "skillFolderHash": "6f4b6334730b9a31db74b25b8fb656797abcacf2",
+      "installedAt": "2026-11-01T21:03:42.663Z",
+      "updatedAt": "2026-11-01T21:03:42.663Z"
+    },
+    "polymarket-strategy-advisor": {
+      "source": "mjunaidca/polymarket-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
+      "skillPath": "polymarket-strategy-advisor/SKILL.md",
+      "skillFolderHash": "d77ea7064b9f05d2621d23497d076f42e56b039f",
+      "installedAt": "2026-11-01T21:03:42.668Z",
+      "updatedAt": "2026-11-01T21:03:42.668Z"
+    }
+  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -17,920 +851,5 @@
     "pi",
     "warp",
     "zed"
-  ],
-  "skills": {
-    "agent-reach": {
-      "installedAt": "2026-09-04T05:57:24.741Z",
-      "skillFolderHash": "5095f2b6ccc6a0cdda1ad4cbf067ad279a418d95",
-      "skillPath": "agent_reach/skill/SKILL.md",
-      "source": "Panniantong/Agent-Reach",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
-      "updatedAt": "2026-09-04T05:57:24.741Z"
-    },
-    "api-and-interface-design": {
-      "installedAt": "2026-09-03T09:20:12.112Z",
-      "skillFolderHash": "f7eefe1133c8540d00f279a171053cc9551ec5c4",
-      "skillPath": "skills/api-and-interface-design/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.112Z"
-    },
-    "better-auth-best-practices": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/better-auth-best-practices/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "brainstorming": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/brainstorming/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "browser-testing-with-devtools": {
-      "installedAt": "2026-09-03T09:20:12.114Z",
-      "skillFolderHash": "42be59520831f02c46bce7bed1aac6ab0592947c",
-      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.114Z"
-    },
-    "build-error-resolver": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/build-error-resolver.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "ci-cd-and-automation": {
-      "installedAt": "2026-09-03T09:20:12.116Z",
-      "skillFolderHash": "34db321777a17e268ac425f0f7f2501dda55c955",
-      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.116Z"
-    },
-    "cleanup-user-home": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/cleanup-user-home/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "click-path-audit": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "source": "community",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "code-explorer": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/code-explorer.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "code-research": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/code-research/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "code-review-and-quality": {
-      "installedAt": "2026-09-03T09:20:12.118Z",
-      "skillFolderHash": "8c26aef07c0ac94770d48ed68e72c0fd585420a6",
-      "skillPath": "skills/code-review-and-quality/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.118Z"
-    },
-    "code-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/code-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "code-simplification": {
-      "installedAt": "2026-09-03T09:20:12.12Z",
-      "skillFolderHash": "15b6e21924188ee46402a8c91963162fd9056c7d",
-      "skillPath": "skills/code-simplification/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.12Z"
-    },
-    "constraint-driven-development": {
-      "installedAt": "2026-09-03T09:20:12.121Z",
-      "skillFolderHash": "1a25910ac583dc0cd2f481ee6a27d883dc3a72dc",
-      "skillPath": "skills/constraint-driven-development/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.121Z"
-    },
-    "context-engineering": {
-      "installedAt": "2026-09-03T09:20:12.123Z",
-      "skillFolderHash": "453c3e8d973ddb10402b7c4e6b0d7fce295a43a8",
-      "skillPath": "skills/context-engineering/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.123Z"
-    },
-    "create-issue": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/create-issue/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "cua-driver": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/cua-driver/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "data-analyst": {
-      "installedAt": "2026-09-30T15:46:31.976Z",
-      "skillFolderHash": "b6906ead1637d1222b31d9bd5666957143b7a28b",
-      "skillPath": "skills/data-analyst/SKILL.md",
-      "source": "cline/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cline/skills.git",
-      "updatedAt": "2026-09-30T15:46:31.976Z"
-    },
-    "database-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/database-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "debugging-and-error-recovery": {
-      "installedAt": "2026-09-03T09:20:12.124Z",
-      "skillFolderHash": "97a66b4d4750b1b5108da8633104bb1e020275ab",
-      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.124Z"
-    },
-    "defuddle": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.803Z",
-      "skillFolderHash": "e9030ba14bbab9a6607160ef81c9cc4caff68acd",
-      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.803Z"
-    },
-    "deploy-to-vercel": {
-      "installedAt": "2026-07-20T20:06:41.055Z",
-      "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
-      "skillPath": "skills/deploy-to-vercel/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-07-20T20:06:41.055Z"
-    },
-    "deprecation-and-migration": {
-      "installedAt": "2026-09-03T09:20:12.126Z",
-      "skillFolderHash": "452a130309afc52a26beceb21f1467936e53a37c",
-      "skillPath": "skills/deprecation-and-migration/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.126Z"
-    },
-    "diagnosing-bugs": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "doc-updater": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/doc-updater.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "documentation-and-adrs": {
-      "installedAt": "2026-09-03T09:20:12.127Z",
-      "skillFolderHash": "85f57bdd7dcddaa589c6f36e8ac87423005c3de0",
-      "skillPath": "skills/documentation-and-adrs/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.127Z"
-    },
-    "doubt-driven-development": {
-      "installedAt": "2026-09-03T09:20:12.129Z",
-      "skillFolderHash": "385c1dbda7db05fac824808e18239ee9d29cfce7",
-      "skillPath": "skills/doubt-driven-development/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.129Z"
-    },
-    "dual-role-orchestrator": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "skillPath": "skills/dual-role-orchestrator/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "eli5": {
-      "installedAt": "2026-09-04T21:41:43.970Z",
-      "skillFolderHash": "d16165120b7658216c79601b0ee568f42e540961",
-      "skillPath": "eli5/skills/eli5/SKILL.md",
-      "source": "anthropics/claude-plugins-community",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/claude-plugins-community.git",
-      "updatedAt": "2026-09-04T21:41:43.970Z"
-    },
-    "executing-plans": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/executing-plans/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "explore": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/explore/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "extract-design-system": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/extract-design-system/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "feature-research": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/feature-research/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "frontend-design": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "frontend-ui-engineering": {
-      "installedAt": "2026-09-03T09:20:12.13Z",
-      "skillFolderHash": "893e7558baef6a0773aec4c152ca8bccd544fa03",
-      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.13Z"
-    },
-    "git-workflow-and-versioning": {
-      "installedAt": "2026-09-03T09:20:12.132Z",
-      "skillFolderHash": "116794299a8929231257cdade82bd87bd0986321",
-      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.132Z"
-    },
-    "go-build-resolver": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/go-build-resolver.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "go-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/go-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "humanizer": {
-      "installedAt": "2026-09-04T05:50:05.719Z",
-      "pluginName": "humanizer",
-      "skillFolderHash": "e2e92e7b4b8229253ed5c8e81dc65463fdeddda5",
-      "skillPath": "SKILL.md",
-      "source": "blader/humanizer",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/blader/humanizer.git",
-      "updatedAt": "2026-09-04T05:50:05.719Z"
-    },
-    "i-have-adhd": {
-      "installedAt": "2026-08-08T09:16:06.777Z",
-      "skillFolderHash": "871e88cbe9b167670c170c53c8173c68609a2ae9",
-      "skillPath": "skills/i-have-adhd/SKILL.md",
-      "source": "ayghri/i-have-adhd",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
-      "updatedAt": "2026-09-04T05:56:48.694Z"
-    },
-    "i-pick-issue": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/i-pick-issue/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "idea-refine": {
-      "installedAt": "2026-09-03T09:20:12.133Z",
-      "skillFolderHash": "14f474d8f51370ddd9127ff3d171810a1acf891a",
-      "skillPath": "skills/idea-refine/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.133Z"
-    },
-    "ii-plan-issue": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/ii-plan-issue/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "iii-build-plan": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/iii-build-plan/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "iiib-iterate-after-build": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/iiib-iterate-after-build/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "incremental-implementation": {
-      "installedAt": "2026-09-03T09:20:12.134Z",
-      "skillFolderHash": "cc6920585c0808b8fbf368f6705a1a806193ebf2",
-      "skillPath": "skills/incremental-implementation/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.134Z"
-    },
-    "interview-me": {
-      "installedAt": "2026-09-03T09:20:12.135Z",
-      "skillFolderHash": "0797d64561cca6ad975d9e5d1f1497cba83a517b",
-      "skillPath": "skills/interview-me/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.135Z"
-    },
-    "iv-review-build-and-pr": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/iv-review-build-and-pr/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "json-canvas": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.808Z",
-      "skillFolderHash": "d12c019d3e0601518a6c0d0cd3fe03f85d44e5b0",
-      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.808Z"
-    },
-    "knap": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.811Z",
-      "skillFolderHash": "69479d0ca78c2b3290a16492d5fd04fddd8f239a",
-      "skillPath": "plugins/obsidian/skills/knap/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.811Z"
-    },
-    "lieflat-charts": {
-      "commit": "4b4e75bde11cbef44263de769f3705db54bbb277",
-      "installedAt": "2026-11-23T21:08:35.404Z",
-      "skillFolderHash": "4b4e75bde11cbef44263de769f3705db54bbb277",
-      "skillPath": "SKILL.md",
-      "source": "larashero3-dotcom/lieflat-charts",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/larashero3-dotcom/lieflat-charts.git",
-      "updatedAt": "2026-11-23T21:08:35.404Z"
-    },
-    "modern-web-guidance": {
-      "commit": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
-      "installedAt": "2026-11-23T04:50:37.958Z",
-      "skillFolderHash": "7c7d6612af788857352d452ebe263ad462351658",
-      "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "updatedAt": "2026-11-23T04:50:37.958Z"
-    },
-    "morph-migrate": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/morph-migrate/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "nodejs-backend-patterns": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/nodejs-backend-patterns/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "observability-and-instrumentation": {
-      "installedAt": "2026-09-03T09:20:12.136Z",
-      "skillFolderHash": "04c46139d6ee4c845e9d8d4e064fb615ac9af18e",
-      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.136Z"
-    },
-    "obsidian-bases": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.815Z",
-      "skillFolderHash": "a8caaad0163e85df56a2383c9ce23e0a98514766",
-      "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.815Z"
-    },
-    "obsidian-cli": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.817Z",
-      "skillFolderHash": "7895d744e94b22beeac2174a3fbe0835420f3697",
-      "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.817Z"
-    },
-    "obsidian-headless": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.820Z",
-      "skillFolderHash": "0b618fb52af5988fab8b31c8892b8b414d143fca",
-      "skillPath": "plugins/obsidian/skills/obsidian-headless/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.820Z"
-    },
-    "obsidian-markdown": {
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "installedAt": "2026-12-10T19:59:05.824Z",
-      "skillFolderHash": "9b92de4889980e903edfa2865f3401d08d782c3e",
-      "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
-      "source": "obsidianmd/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills.git",
-      "updatedAt": "2026-12-10T19:59:05.824Z"
-    },
-    "opencli-adapter-author": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-adapter-author/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "opencli-autofix": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-autofix/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "opencli-browser": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-browser/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "opencli-browser-sitemap": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-browser-sitemap/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "opencli-sitemap-author": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-sitemap-author/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "opencli-usage": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/opencli-usage/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "orca-cli": {
-      "installedAt": "2026-09-28T23:40:39.693Z",
-      "skillFolderHash": "572f7952ac451a30a9c2451b472a639b125ee584",
-      "skillPath": "skills/orca-cli/SKILL.md",
-      "source": "stablyai/orca",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/stablyai/orca.git",
-      "updatedAt": "2026-09-28T23:40:39.693Z"
-    },
-    "orchestration": {
-      "installedAt": "2026-09-28T23:40:39.698Z",
-      "skillFolderHash": "b0cd1d58b0c317cf7c3726fef7e6b1197c405246",
-      "skillPath": "skills/orchestration/SKILL.md",
-      "source": "stablyai/orca",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/stablyai/orca.git",
-      "updatedAt": "2026-09-28T23:40:39.698Z"
-    },
-    "pattern-detection": {
-      "installedAt": "2026-07-20T00:43:26.645Z",
-      "skillFolderHash": "3fb87f8508b12d2a1266e830af30593cbf10c332",
-      "skillPath": ".agent-skills/pattern-detection/SKILL.md",
-      "source": "akillness/oh-my-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/akillness/oh-my-skills.git",
-      "updatedAt": "2026-07-20T00:43:26.645Z"
-    },
-    "pdf": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/pdf/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "performance": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/performance/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "performance-optimization": {
-      "installedAt": "2026-09-03T09:20:12.138Z",
-      "skillFolderHash": "d7cc0bec423819ebe153ec70177caaec4bad3fea",
-      "skillPath": "skills/performance-optimization/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.138Z"
-    },
-    "planning-and-task-breakdown": {
-      "installedAt": "2026-09-03T09:20:12.14Z",
-      "skillFolderHash": "3045f95a156dc71d7b5ac1e29ce795bb5cac2b71",
-      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.14Z"
-    },
-    "planning-with-files": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/planning-with-files/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "polymarket-analyzer": {
-      "installedAt": "2026-11-01T21:03:42.634Z",
-      "skillFolderHash": "7150804838969baf1a09daa8a73a4220a57dacf4",
-      "skillPath": "polymarket-analyzer/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.634Z"
-    },
-    "polymarket-live-executor": {
-      "installedAt": "2026-11-01T21:03:42.644Z",
-      "skillFolderHash": "a496deb23bbcd3aa532340fba14e29ad0baee1ea",
-      "skillPath": "polymarket-live-executor/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.644Z"
-    },
-    "polymarket-monitor": {
-      "installedAt": "2026-11-01T21:03:42.651Z",
-      "skillFolderHash": "36b26255b29f4d652743f7867d2d3d435d391cd7",
-      "skillPath": "polymarket-monitor/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.651Z"
-    },
-    "polymarket-paper-trader": {
-      "installedAt": "2026-11-01T21:03:42.657Z",
-      "skillFolderHash": "eae3f0474aa264915a8b6d07893f1a2ae926661f",
-      "skillPath": "polymarket-paper-trader/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.657Z"
-    },
-    "polymarket-scanner": {
-      "installedAt": "2026-11-01T21:03:42.663Z",
-      "skillFolderHash": "6f4b6334730b9a31db74b25b8fb656797abcacf2",
-      "skillPath": "polymarket-scanner/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.663Z"
-    },
-    "polymarket-strategy-advisor": {
-      "installedAt": "2026-11-01T21:03:42.668Z",
-      "skillFolderHash": "d77ea7064b9f05d2621d23497d076f42e56b039f",
-      "skillPath": "polymarket-strategy-advisor/SKILL.md",
-      "source": "mjunaidca/polymarket-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mjunaidca/polymarket-skills.git",
-      "updatedAt": "2026-11-01T21:03:42.668Z"
-    },
-    "ps1-theme-audit": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/ps1-theme-audit/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "python-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/python-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "react-build-resolver": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/react-build-resolver.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "react-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/react-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "refactor-cleaner": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/refactor-cleaner.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "rust-build-resolver": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/rust-build-resolver.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "rust-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/rust-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "security-and-hardening": {
-      "installedAt": "2026-09-03T09:20:12.141Z",
-      "skillFolderHash": "18f46d79895565f249af99fd99d288e69393e58d",
-      "skillPath": "skills/security-and-hardening/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.141Z"
-    },
-    "security-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/security-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "self-improve-loop": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/self-improve-loop/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "shadcn": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/shadcn/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "shipping-and-launch": {
-      "installedAt": "2026-09-03T09:20:12.142Z",
-      "skillFolderHash": "01cc4700a30c507b4406d98c428d02b3df7671ec",
-      "skillPath": "skills/shipping-and-launch/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.142Z"
-    },
-    "silent-failure-hunter": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/silent-failure-hunter.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "skill-creator": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "skill-refinement-loop": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/skill-refinement-loop/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "skill-workbench": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/skill-workbench/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "source-driven-development": {
-      "installedAt": "2026-09-03T09:20:12.143Z",
-      "skillFolderHash": "d88d094056a158b53859e29181b15a56a6acd910",
-      "skillPath": "skills/source-driven-development/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.143Z"
-    },
-    "spec-driven-development": {
-      "installedAt": "2026-09-03T09:20:12.145Z",
-      "skillFolderHash": "3f7ea0883fced84b5338688c915ce6e0435e35f3",
-      "skillPath": "skills/spec-driven-development/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.145Z"
-    },
-    "system-connector": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/system-connector/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "tailwind-design-system": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/tailwind-design-system/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "tdd-guide": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/tdd-guide.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "test-driven-development": {
-      "installedAt": "2026-09-03T09:20:12.147Z",
-      "skillFolderHash": "b5f106f5bf4a9b07bbef660602b01764029d2fbf",
-      "skillPath": "skills/test-driven-development/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.147Z"
-    },
-    "type-design-analyzer": {
-      "installedAt": "2026-09-22T15:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/type-design-analyzer.md",
-      "updatedAt": "2026-09-22T15:00:00.000Z"
-    },
-    "typescript-advanced-types": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/typescript-advanced-types/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "typescript-reviewer": {
-      "installedAt": "2026-09-22T12:00:00.000Z",
-      "kind": "agent",
-      "skillPath": "agents/typescript-reviewer.md",
-      "updatedAt": "2026-09-22T12:00:00.000Z"
-    },
-    "using-agent-skills": {
-      "installedAt": "2026-09-03T09:20:12.148Z",
-      "skillFolderHash": "72b68da3152a96bbe8cb6a24a666fc39929378db",
-      "skillPath": "skills/using-agent-skills/SKILL.md",
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "updatedAt": "2026-09-03T09:20:12.148Z"
-    },
-    "v-babysit-pr-and-merge": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/v-babysit-pr-and-merge/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "vercel-composition-patterns": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "skillPath": "skills/composition-patterns/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "vercel-react-best-practices": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "skillPath": "skills/react-best-practices/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "vercel-react-native-skills": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/vercel-react-native-skills/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "vercel-react-view-transitions": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/vercel-react-view-transitions/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "verification-before-completion": {
-      "installedAt": "2026-09-22T00:00:00.000Z",
-      "source": "community",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T00:00:00.000Z"
-    },
-    "vi-present-pr": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/vi-present-pr/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "vii-prune-artifacts": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/vii-prune-artifacts/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "workspace-memory": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/workspace-memory/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "writing-plans": {
-      "installedAt": "2026-09-22T07:03:18.000Z",
-      "skillPath": "skills/writing-plans/SKILL.md",
-      "source": "local",
-      "sourceType": "local",
-      "updatedAt": "2026-09-22T07:03:18.000Z"
-    },
-    "youtube-full": {
-      "installedAt": "2026-09-04T05:57:46.933Z",
-      "skillFolderHash": "286d0e3ab49bdb29a7208c69d8fcc119536120ae",
-      "skillPath": "skills/youtube-full/SKILL.md",
-      "source": "ZeroPointRepo/youtube-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ZeroPointRepo/youtube-skills.git",
-      "updatedAt": "2026-09-04T05:57:46.933Z"
-    }
-  },
-  "version": 3
+  ]
 }
