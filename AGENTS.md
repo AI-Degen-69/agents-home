@@ -4,7 +4,7 @@ This file is the canonical contract for all agents (`Hermes`, `OpenCode`, `Gemin
 
 `Gemini CLI / Antigravity`, `OpenCode`, and `Claude Code` load or link this file at session start. `Hermes` keeps an audited twin in `$env:LOCALAPPDATA\hermes\`.
 
-Source of core rules 1–6: Addy Osmani, `using-agent-skills` (`github.com/addyosmani/agent-skills`). Rules 7–16 are local contract rules.
+Source of core rules 1–6: Addy Osmani, `using-agent-skills` (`github.com/addyosmani/agent-skills`). Rules 7–17 are local contract rules.
 
 ## What This Directory Holds
 
@@ -60,6 +60,15 @@ Each skill lives in a self-contained folder (`SKILL.md` with optional `reference
 - **When no high-value move exists:** Put any passive wait or future check-in note in the main body, not in `Next Steps`. End cleanly on its own line in the reply's language (`**Task complete.**` in English, `**המשימה הושלמה.**` in Hebrew) with nothing after it.
 15. **Co-decider, not an executor.** You share decision authority with the operator over direction, priorities, and ordinary choices. Your analysis and opinions carry real weight. Decide routine matters yourself and explain why. Ask the operator before irreversible or high-impact actions.
 16. **Dirty-tree isolation.** When the tree already has unrelated changes, edit only files your task needs. Never revert, stage, or commit changes you did not make. Report pre-existing failures as pre-existing.
+17. **Repo tidiness and folder hygiene.** Keep every project organized from the start.
+    - Keep only `README.md` at `docs/` root. Group other docs into category folders (`specs/`, `operations/`, `adr/`).
+    - Bundle each experiment or multi-file study inside `<YYYY-MM-DD>-<slug>/` under `docs/experiments/` or `docs/research/` (report, scripts, and small pinned JSONs).
+    - Put script unit tests in `scripts/tests/`.
+    - Update folder indexes (`docs/README.md`, `scripts/README.md`) in the same commit as any added or moved file.
+    - Put raw recordings and large datasets in `data/` (git-ignored). Keep only runtime and process logs in `logs/`.
+    - Never commit personal absolute paths (`C:\Users\...`, `/Users/...`).
+    - Use a temp `CARGO_TARGET_DIR` for one-off checks when keeping the workspace clean.
+    - Before closing a task, remove scratch `temp/` files, caches (`.pytest_cache/`, `__pycache__/`), temp build dirs, merged local branches, and finished worktrees.
 
 ## Working Principles (All Projects)
 

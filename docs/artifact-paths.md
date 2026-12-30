@@ -14,7 +14,9 @@ artifact kind, all of them under `docs/` except the loop's own working folder.
 | --- | --- | --- | --- |
 | `present-pr` | visual summary of a PR and the run's changes | `docs/pr-presentations/` | `<pr>-<slug>.html` |
 | `explain` | visual explanation of a question, change or design (full depth, or ELI5 when the reader is new to it) | `docs/explanations/` | `<topic-slug>.html` |
-| `research` | research note | `docs/research/` | `<slug>.md`; `YYYY-MM-DD-<slug>.md` only when the date is the point |
+| `research` | research note (single file) or multi-file study | `docs/research/` | `<slug>.md`; bundle multi-file dated studies in `<YYYY-MM-DD>-<slug>/` |
+| (experiments) | controlled experiment (report, scripts, and small pinned JSONs) | `docs/experiments/<YYYY-MM-DD>-<slug>/` | report, scripts, and JSONs bundled together; zero loose files in `docs/experiments/` |
+| (operations) | runbooks, cheatsheets, and operational ledgers | `docs/operations/` | `<topic>.md` |
 | `brainstorming` | design / spec | `docs/specs/` | `<topic>.md` |
 | `writing-plans` | implementation plan | `docs/plans/` | `<topic>.md` |
 | `interview-me` | intent record | `docs/interviews/` | `<topic>.md` |
@@ -77,3 +79,8 @@ produces — never a date formatted by hand inside a skill.
 6. **When a skill has no row here and writes a file**, add the row in the same
    change that adds the writer. A new artifact is a new row, not a decision made
    inside a script.
+7. **Separate raw data from logs and keep folder indexes current.** Raw
+   recordings and large datasets go in `data/` (git-ignored), never in `logs/`
+   (`logs/` holds runtime and process logs only). Keep `docs/` root to
+   `README.md` only, put script unit tests in `scripts/tests/`, and update
+   folder `README.md` indexes in the same commit.
